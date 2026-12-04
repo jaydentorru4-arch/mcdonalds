@@ -89,7 +89,6 @@ export const ChickenSidesPage: React.FC<ChickenSidesPageProps> = ({ onSelectItem
                   <img
                     src={CHICKEN_SPOTLIGHT_IMAGE}
                     alt="Crispy chicken burger, golden nuggets and dipping pots"
-                    referrerPolicy="no-referrer"
                     onError={() => setLeftImgErr(true)}
                     className="w-full h-full object-cover"
                   />
@@ -104,7 +103,6 @@ export const ChickenSidesPage: React.FC<ChickenSidesPageProps> = ({ onSelectItem
                   <img
                     src={FRIES_SIDES_IMAGE}
                     alt="Golden salted french fries in red carton beside crispy mozzarella dippers and salsa"
-                    referrerPolicy="no-referrer"
                     onError={() => setRightImgErr(true)}
                     className="w-full h-full object-cover"
                   />
