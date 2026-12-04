@@ -62,12 +62,12 @@ export interface MenuItem {
   featured?: boolean;
 }
 
-export const HERO_IMAGE = '/src/assets/images/hero_mcdonalds_feast_1796408720553.jpg';
-export const BURGER_SPOTLIGHT_IMAGE = '/src/assets/images/burger_big_mac_studio_1796408721204.jpg';
-export const CHICKEN_SPOTLIGHT_IMAGE = '/src/assets/images/chicken_mccrispy_nuggets_1796408721862.jpg';
-export const FRIES_SIDES_IMAGE = '/src/assets/images/fries_sides_dippers_1796408722205.jpg';
-export const DRINKS_DESSERTS_IMAGE = '/src/assets/images/drinks_mcflurry_desserts_1796408722848.jpg';
-export const BREAKFAST_SOURCING_IMAGE = '/src/assets/images/breakfast_sourcing_editorial_1796408722866.jpg';
+export const HERO_IMAGE = new URL('../assets/images/hero_mcdonalds_feast_1796408720553.jpg', import.meta.url).href;
+export const BURGER_SPOTLIGHT_IMAGE = new URL('../assets/images/burger_big_mac_studio_1796408721204.jpg', import.meta.url).href;
+export const CHICKEN_SPOTLIGHT_IMAGE = new URL('../assets/images/chicken_mccrispy_nuggets_1796408721862.jpg', import.meta.url).href;
+export const FRIES_SIDES_IMAGE = new URL('../assets/images/fries_sides_dippers_1796408722205.jpg', import.meta.url).href;
+export const DRINKS_DESSERTS_IMAGE = new URL('../assets/images/drinks_mcflurry_desserts_1796408722848.jpg', import.meta.url).href;
+export const BREAKFAST_SOURCING_IMAGE = new URL('../assets/images/breakfast_sourcing_editorial_1796408722866.jpg', import.meta.url).href;
 
 export const MENU_ITEMS: MenuItem[] = [
   // =========================================================================
