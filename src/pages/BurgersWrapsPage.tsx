@@ -89,7 +89,6 @@ export const BurgersWrapsPage: React.FC<BurgersWrapsPageProps> = ({ onSelectItem
               <img
                 src={BURGER_SPOTLIGHT_IMAGE}
                 alt="Big Mac double beef burger with sesame bun, cheddar cheese and signature sauce"
-                referrerPolicy="no-referrer"
                 onError={() => setHeroImgError(true)}
                 className="w-full h-full lg:h-full object-cover"
               />
