@@ -90,7 +90,6 @@ export const AboutPage: React.FC = () => {
             <img
               src={BREAKFAST_SOURCING_IMAGE}
               alt="McMuffin breakfast sandwich and hash brown in warm British countryside morning light"
-              referrerPolicy="no-referrer"
               onError={() => setHeroImgErr(true)}
               className="absolute inset-0 w-full h-full object-cover"
             />
