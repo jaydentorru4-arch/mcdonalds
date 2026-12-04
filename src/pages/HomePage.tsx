@@ -77,7 +77,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectItem }) 
             <img
               src={HERO_IMAGE}
               alt="McDonald's UK double beef burger, golden french fries in a red carton, and iced cola on a marble counter"
-              referrerPolicy="no-referrer"
               onError={() => setHeroImgError(true)}
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
