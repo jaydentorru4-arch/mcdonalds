@@ -76,7 +76,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <img
                 src={item.image}
                 alt={item.name}
-                referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
                 className="w-full h-full object-cover"
               />
