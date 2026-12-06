@@ -1072,7 +1072,6 @@ const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
   'vegetable-deluxe': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-vegetable-deluxe-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
   'big-arch-limited': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-big-arch-June-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
   'mcnuggets-9': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Chicken-McNuggets-6-pieces-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
-  'mcnuggets-20-sharebox': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Chicken-McNuggets-6-pieces-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
   'chicken-selects-5': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-3ChickenSelects-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
   'mozzarella-dippers-sharebox': 'https://www.mcdonalds.com/content/dam/sites/uk/nfl/publications/mozzarella-dippers-with-salsa-dip-pbfull.jpg',
   'sprite-zero': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-MediumSpriteZero-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
