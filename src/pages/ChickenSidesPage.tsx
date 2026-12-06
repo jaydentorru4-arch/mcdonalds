@@ -88,7 +88,7 @@ export const ChickenSidesPage: React.FC<ChickenSidesPageProps> = ({ onSelectItem
                 {!leftImgErr ? (
                   <img
                     src={CHICKEN_SPOTLIGHT_IMAGE}
-                    alt="Crispy chicken burger, golden nuggets and dipping pots"
+                    alt="McDonald's McCrispy chicken sandwich"
                     onError={() => setLeftImgErr(true)}
                     className="w-full h-full object-cover"
                   />
@@ -102,7 +102,7 @@ export const ChickenSidesPage: React.FC<ChickenSidesPageProps> = ({ onSelectItem
                 {!rightImgErr ? (
                   <img
                     src={FRIES_SIDES_IMAGE}
-                    alt="Golden salted french fries in red carton beside crispy mozzarella dippers and salsa"
+                    alt="McDonald's fries served in a red carton"
                     onError={() => setRightImgErr(true)}
                     className="w-full h-full object-cover"
                   />
