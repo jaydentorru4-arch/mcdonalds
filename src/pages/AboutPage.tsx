@@ -89,7 +89,7 @@ export const AboutPage: React.FC = () => {
           {!heroImgErr ? (
             <img
               src={BREAKFAST_SOURCING_IMAGE}
-              alt="McMuffin breakfast sandwich and hash brown in warm British countryside morning light"
+              alt="McDonald's Sausage and Egg McMuffin breakfast sandwich"
               onError={() => setHeroImgErr(true)}
               className="absolute inset-0 w-full h-full object-cover"
             />
