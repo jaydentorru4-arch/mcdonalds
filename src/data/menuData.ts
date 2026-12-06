@@ -1083,7 +1083,7 @@ const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
   'hash-brown': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202211_0035_HashBrowns_Upright_1564x1564%3Aproduct-header-mobile?dpr=off&hei=1313&wid=1313',
   'bacon-double-cheeseburger': 'https://eu-images.contentstack.com/v3/assets/blt43135c1f060178da/blt45d0fe81f120613b/68a441d044ebc38795500889/bacondoublecheeseburger.jpg',
   'bbq-bacon-chicken-one': 'https://s7d1.scene7.com/is/image/mcdonalds/bbq-bacon-one-crispy%3A2-column-desktop?resmode=sharp2',
-  'spicy-veggie-one': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-The-Spicy-Veggie-One-new%3A1-3-product-tile-desktop?dpr=off&hei=515&wid=829',
+  'spicy-veggie-one': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-SpicyVeggieWrap-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
   'caesar-bacon-chicken-one': 'https://s7d1.scene7.com/is/image/mcdonalds/caesar-bacon-wrap-pbfull%3A2-column-desktop?resmode=sharp2',
   'snack-wrap': 'https://eato.health/food-images/feast/act/mcdonald-s-crispy-chicken-snack-wrap-no-sauce--18150872-1.webp',
   'mccrispy-bbq-smokehouse': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mccrispy-bbq-smokehouse-jan-promo%3Anutrition-calculator-tile',
@@ -1099,6 +1099,7 @@ const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
   'happy-meal-veggie-dippers': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Veggie-Dippers-2-carrot-bag-bottle-jan-promo%3Anutrition-calculator-tile',
   'signature-dip-pots': 'https://s7d1.scene7.com/is/image/mcdonalds/category_Condiments_new%3Anutrition-calculator-tile?resmode=sharp2',
   'seasonal-limited-mcflurry': 'https://dqwtdsxpearwmkqiwglh.supabase.co/storage/v1/object/public/products/bulk/mcdonalds-everything-sundae-mcflurry.webp',
+  'chicken-selects-5': 'https://mcdsmenu.co.uk/wp-content/uploads/2026/11/5-Chicken-Selects.webp',
 };
 
 
