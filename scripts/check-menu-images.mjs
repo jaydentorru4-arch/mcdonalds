@@ -10,7 +10,7 @@ function readImageMap(name) {
   const end = source.indexOf('\n};', start);
   if (end < 0) throw new Error(`Could not parse ${name}`);
   const block = source.slice(start, end + 3);
-  return [...block.matchAll(/^\\s*'([^']+)': '([^']+)',?$/gm)]
+  return [...block.matchAll(/^\s*'([^']+)': '([^']+)',?$/gm)]
     .map((match) => ({ id: match[1], url: match[2] }));
 }
 
@@ -21,7 +21,7 @@ function readImagePairs() {
   if (end < 0) throw new Error('Could not parse PRODUCT_IMAGE_PAIRS');
   const block = source.slice(start, end + 3);
   const entries = [];
-  for (const match of block.matchAll(/^\\s*'([^']+)': \\[\\s*'([^']+)',\\s*'([^']+)'/gm)) {
+  for (const match of block.matchAll(/^\s*'([^']+)': \[\s*'([^']+)',\s*'([^']+)'/gm)) {
     entries.push({ id: `${match[1]} (image 1)`, url: match[2] });
     entries.push({ id: `${match[1]} (image 2)`, url: match[3] });
   }
