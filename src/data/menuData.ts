@@ -1097,8 +1097,6 @@ const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
   'breakfast-wrap': 'https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fbltcd74acc1d0a99f3a%2Fbltdaa6785c8f26cf11%2F65a4faf355c183040a1e5c71%2Fmaccies_bfast.webp&width=3840',
   'happy-meal-mcnuggets': 'https://tastethirst.com/wp-content/uploads/2025/01/Capture73.png',
   'happy-meal-veggie-dippers': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Veggie-Dippers-2-carrot-bag-bottle-jan-promo%3Anutrition-calculator-tile',
-  'carrot-sticks-side-salad': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-side-salad-jan-promo%3Anutrition-calculator-tile',
-  'signature-dip-pots': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-SweetSmokyBBQdip-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
 };
 
 for (const item of MENU_ITEMS) {
