@@ -1,0 +1,29 @@
+name: Check menu image URLs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/data/menuData.ts"
+      - "scripts/check-menu-images.mjs"
+      - ".github/workflows/check-menu-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-menu-images:
+    name: Request every menu image
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Request each image URL
+        run: node scripts/check-menu-images.mjs
