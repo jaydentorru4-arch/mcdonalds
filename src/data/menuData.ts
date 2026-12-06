@@ -1037,6 +1037,45 @@ export const MENU_ITEMS: MenuItem[] = [
   },
 ];
 
+
+/**
+ * Verified product photography. Images are attached by product ID so a
+ * burger, side or drink can never inherit an unrelated category photo.
+ * Items without a verified matching photo keep their own illustration.
+ */
+const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
+  'big-mac': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-big-mac-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'quarter-pounder-cheese': 'https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/newsroom/menu-items-2023/NR_202201_0007-005_QuarterPounderwithCheese_2000x2000.png',
+  'double-quarter-pounder-cheese': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202201_3426-005_DoubleQuarterPounderwithCheese_1564x1564-1%3Aproduct-header-mobile?dpr=off&hei=1313&wid=1313',
+  'double-cheeseburger': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-double-cheeseburger-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'triple-cheeseburger': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-triple-cheeseburger-april-promo%3Anutrition-calculator-tile?resmode=sharp2',
+  'cheeseburger': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-cheeseburger-april-promo%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
+  'hamburger': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202302_0001-999_Hamburger_Alt_1564x1564-1%3Anutrition-calculator-tile?resmode=sharp2',
+  'mccrispy': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mccrispy-4%3Anutrition-calculator-tile',
+  'mcspicy': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mcspicy-x-franks-redhot-may-new-promo%3Anutrition-calculator-tile',
+  'mayo-chicken': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mayo-chicken-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'filet-o-fish': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-filet-o-fish-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'sweet-chilli-chicken-one': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-The-Sweet-Chilli-Chicken-One-Grilled-March-Promo%3Aproduct-header-mobile',
+  'mcnuggets-6': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Chicken-McNuggets-6-pieces-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
+  'chicken-selects-3': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-3ChickenSelects-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'fries-medium': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202002_8932_MediumFries_1564x1564-1%3Anutrition-calculator-tile?fmt=png-alpha&resmode=sharp2',
+  'fries-large': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202002_8932_MediumFries_1564x1564-1%3Anutrition-calculator-tile?fmt=png-alpha&resmode=sharp2',
+  'fries-small': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202002_8932_MediumFries_1564x1564-1%3Anutrition-calculator-tile?fmt=png-alpha&resmode=sharp2',
+  'mozzarella-dippers': 'https://www.mcdonalds.com/content/dam/sites/uk/nfl/publications/mozzarella-dippers-with-salsa-dip-pbfull.jpg',
+  'coca-cola-classic': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Coca-Cola-Medium-feb-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'oreo-mcflurry': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-OreoMcFlurry-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'smarties-maltesers-mcflurry': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-smarties-mcflurry-may-promo%3Aproduct-header-mobile',
+  'sausage-egg-mcmuffin': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Sausage-Egg-McMuffin-2%3Anutrition-calculator-tile',
+  'happy-meal-cheeseburger': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-cheeseburger-april-promo%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
+};
+
+for (const item of MENU_ITEMS) {
+  // Clear old broad-category assignments before applying exact product matches.
+  delete item.image;
+  const verifiedImage = VERIFIED_PRODUCT_IMAGES[item.id];
+  if (verifiedImage) item.image = verifiedImage;
+}
+
 export const WRAP_OF_THE_DAY_SCHEDULE = [
   { day: 'Monday', wrap: 'The Sweet Chilli Chicken One', note: 'Crispy or Grilled' },
   { day: 'Tuesday', wrap: 'The BBQ & Bacon Chicken One', note: 'Crispy or Grilled' },
