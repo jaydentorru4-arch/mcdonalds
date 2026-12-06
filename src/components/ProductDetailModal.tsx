@@ -1,6 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { X, ArrowRight } from 'lucide-react';
-import { MenuItem, MENU_ITEMS } from '../data/menuData';
+import {
+  MenuItem,
+  MENU_ITEMS,
+  HERO_IMAGE,
+  BURGER_SPOTLIGHT_IMAGE,
+  CHICKEN_SPOTLIGHT_IMAGE,
+  DRINKS_DESSERTS_IMAGE,
+  BREAKFAST_SOURCING_IMAGE,
+  FRIES_SIDES_IMAGE,
+} from '../data/menuData';
 import { MenuIllustration } from './MenuIllustration';
 
 interface ProductDetailModalProps {
@@ -41,7 +50,17 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     (other) => other.category === item.category && other.id !== item.id
   ).slice(0, 3);
 
-  const showPhoto = Boolean(item.image) && !imgError;
+  const categoryImage = item.category === 'burgers-wraps'
+    ? BURGER_SPOTLIGHT_IMAGE
+    : item.category === 'chicken-sides'
+      ? CHICKEN_SPOTLIGHT_IMAGE || FRIES_SIDES_IMAGE
+      : item.category === 'drinks-desserts'
+        ? DRINKS_DESSERTS_IMAGE
+        : item.category === 'breakfast'
+          ? BREAKFAST_SOURCING_IMAGE
+          : HERO_IMAGE;
+  const imageSource = item.image || categoryImage;
+  const showPhoto = !imgError;
 
   const metaParts: string[] = [item.subCategory, item.availability];
   if (item.dietary.length > 0) {
@@ -74,7 +93,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <div className="bg-[#F7F6F3] flex items-center justify-center min-h-[260px] md:min-h-[380px] border-b md:border-b-0 md:border-r border-[#27251F]/10 overflow-hidden">
             {showPhoto ? (
               <img
-                src={item.image}
+                src={imageSource}
                 alt={item.name}
                 onError={() => setImgError(true)}
                 className="w-full h-full object-cover"
