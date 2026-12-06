@@ -30,8 +30,10 @@ function readImagePairs() {
 
 
 function readStandaloneImages() {
-  return [...source.matchAll(/^export const ([A-Z0-9_]+_IMAGE) = '(https?:\\/\\/[^']+)';$/gm)]
-    .map((match) => ({ id: `banner: ${match[1]}`, url: match[2] }));
+  return source.split(/\r?\n/).flatMap((line) => {
+    const match = line.match(/^export const ([A-Z0-9_]+_IMAGE) = '([^']+)';$/);
+    return match ? [{ id: `banner: ${match[1]}`, url: match[2] }] : [];
+  });
 }
 
 const entries = [
