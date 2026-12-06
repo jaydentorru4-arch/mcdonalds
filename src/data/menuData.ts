@@ -63,12 +63,12 @@ export interface MenuItem {
   featured?: boolean;
 }
 
-export const HERO_IMAGE = new URL('../assets/images/hero_mcdonalds_feast_1796408720553.jpg', import.meta.url).href;
-export const BURGER_SPOTLIGHT_IMAGE = new URL('../assets/images/burger_big_mac_studio_1796408721204.jpg', import.meta.url).href;
-export const CHICKEN_SPOTLIGHT_IMAGE = new URL('../assets/images/chicken_mccrispy_nuggets_1796408721862.jpg', import.meta.url).href;
-export const FRIES_SIDES_IMAGE = new URL('../assets/images/fries_sides_dippers_1796408722205.jpg', import.meta.url).href;
-export const DRINKS_DESSERTS_IMAGE = new URL('../assets/images/drinks_mcflurry_desserts_1796408722848.jpg', import.meta.url).href;
-export const BREAKFAST_SOURCING_IMAGE = new URL('../assets/images/breakfast_sourcing_editorial_1796408722866.jpg', import.meta.url).href;
+export const HERO_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/saver-bundle-pbfull%3A1-column-desktop?resmode=sharp2';
+export const BURGER_SPOTLIGHT_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-big-mac-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822';
+export const CHICKEN_SPOTLIGHT_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mccrispy-4%3Anutrition-calculator-tile';
+export const FRIES_SIDES_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202002_8932_MediumFries_1564x1564-1%3Anutrition-calculator-tile?fmt=png-alpha&resmode=sharp2';
+export const DRINKS_DESSERTS_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-OreoMcFlurry-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822';
+export const BREAKFAST_SOURCING_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Sausage-Egg-McMuffin-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829';
 
 export const MENU_ITEMS: MenuItem[] = [
   // =========================================================================
