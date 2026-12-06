@@ -103,7 +103,7 @@ export const DrinksDessertsPage: React.FC<DrinksDessertsPageProps> = ({
             {!heroImgErr ? (
               <img
                 src={DRINKS_DESSERTS_IMAGE}
-                alt="Cookie McFlurry soft-serve, chilled strawberry milkshake and McCafé flat white coffee"
+                alt="McDonald's Oreo McFlurry with cookie pieces and soft-serve ice cream"
                 onError={() => setHeroImgErr(true)}
                 className="w-full h-full lg:h-full object-cover"
               />
