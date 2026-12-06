@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { MenuItem } from '../data/menuData';
+import {
+  MenuItem,
+  HERO_IMAGE,
+  BURGER_SPOTLIGHT_IMAGE,
+  CHICKEN_SPOTLIGHT_IMAGE,
+  DRINKS_DESSERTS_IMAGE,
+  BREAKFAST_SOURCING_IMAGE,
+  FRIES_SIDES_IMAGE,
+} from '../data/menuData';
 import { MenuIllustration } from './MenuIllustration';
 
 interface ProductCardProps {
@@ -22,7 +30,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ item, onSelect }) => {
   }
   metaParts.push(`${item.calories} kcal`);
 
-  const showPhoto = Boolean(item.image) && !imgError;
+  const categoryImage = item.category === 'burgers-wraps'
+    ? BURGER_SPOTLIGHT_IMAGE
+    : item.category === 'chicken-sides'
+      ? CHICKEN_SPOTLIGHT_IMAGE || FRIES_SIDES_IMAGE
+      : item.category === 'drinks-desserts'
+        ? DRINKS_DESSERTS_IMAGE
+        : item.category === 'breakfast'
+          ? BREAKFAST_SOURCING_IMAGE
+          : HERO_IMAGE;
+  const imageSource = item.image || categoryImage;
+  const showPhoto = !imgError;
 
   return (
     <article className="group flex flex-col bg-white border border-[#27251F]/12 rounded-md overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#27251F]/25">
@@ -36,7 +54,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ item, onSelect }) => {
         <div className="relative aspect-[4/3] w-full bg-[#F7F6F3] overflow-hidden border-b border-[#27251F]/8">
           {showPhoto ? (
             <img
-              src={item.image}
+              src={imageSource}
               alt={item.name}
               loading="lazy"
               onError={() => setImgError(true)}
