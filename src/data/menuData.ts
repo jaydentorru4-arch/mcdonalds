@@ -1080,7 +1080,7 @@ const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
   'oasis-summer-fruits': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Oasis-Zero-Medium-sept-promo%3Aproduct-header-mobile?dpr=off&hei=476&wid=829',
   'milkshakes-classic': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Vanilla-Milkshake-Medium-feb-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
   'mccafe-flat-white': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Flat-White-jan-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'mccafe-hot-chocolate': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Hot-Chocolate-Regular%3A1-3-product-tile-desktop?dpr=off&hei=515&wid=829',
+  'mccafe-hot-chocolate': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Hot-Chocolate-Regular-v2%3Aproduct-header-mobile',
   'hash-brown': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202211_0035_HashBrowns_Upright_1564x1564%3Aproduct-header-mobile?dpr=off&hei=1313&wid=1313',
   'bacon-double-cheeseburger': 'https://eu-images.contentstack.com/v3/assets/blt43135c1f060178da/blt45d0fe81f120613b/68a441d044ebc38795500889/bacondoublecheeseburger.jpg',
   'bbq-bacon-chicken-one': 'https://s7d1.scene7.com/is/image/mcdonalds/bbq-bacon-one-crispy%3A2-column-desktop?resmode=sharp2',
@@ -1094,7 +1094,7 @@ const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
   'buxton-mineral-water': 'https://static.wixstatic.com/media/dfdb0e_88cdf68946e24ebab2e2e8ecdbeda5cd~mv2.webp/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/dfdb0e_88cdf68946e24ebab2e2e8ecdbeda5cd~mv2.webp',
   'mccafe-latte-cappuccino': 'https://www.mcdonalds.com/content/dam/sites/uk/nfl/hero/mccafe-latest.jpg',
   'double-sausage-egg-mcmuffin': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Double-Sausage-Egg-McMuffin-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
-  'egg-cheese-mcmuffin': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Egg-Cheese-McMuffin-2%3A1-3-product-tile-desktop?dpr=off&hei=515&wid=829',
+  'egg-cheese-mcmuffin': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Egg-Cheese-McMuffin-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
   'breakfast-wrap': 'https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fbltcd74acc1d0a99f3a%2Fbltdaa6785c8f26cf11%2F65a4faf355c183040a1e5c71%2Fmaccies_bfast.webp&width=3840',
   'happy-meal-mcnuggets': 'https://tastethirst.com/wp-content/uploads/2025/01/Capture73.png',
   'happy-meal-veggie-dippers': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Veggie-Dippers-2-carrot-bag-bottle-jan-promo%3Anutrition-calculator-tile',
@@ -1110,7 +1110,7 @@ const PRODUCT_IMAGE_PAIRS: Record<string, [string, string]> = {
   ],
   'apple-pie-sugar-donut': [
     'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-ApplePie%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
-    'https://mcdomenuuk.info/wp-content/uploads/2025/03/sugar-donut_11zon.webp',
+    'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Sugar-Donut-Newjune-promo%3Anutrition-calculator-tile',
   ],
 };
 
