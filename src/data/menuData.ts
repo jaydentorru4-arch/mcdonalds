@@ -1067,6 +1067,21 @@ const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
   'smarties-maltesers-mcflurry': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-smarties-mcflurry-may-promo%3Aproduct-header-mobile',
   'sausage-egg-mcmuffin': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Sausage-Egg-McMuffin-2%3Anutrition-calculator-tile',
   'happy-meal-cheeseburger': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-cheeseburger-april-promo%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
+  'mcchicken-sandwich': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mcchicken-sandwich-april-promo%3Anutrition-calculator-tile',
+  'mcplant': 'https://cdn.mos.cms.futurecdn.net/v2/t%3A150%2Cl%3A0%2Ccw%3A1200%2Cch%3A900%2Cq%3A80%2Cw%3A1200/Nr9sPYaFuDa8oXr8mxfjCg.jpg',
+  'vegetable-deluxe': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-vegetable-deluxe-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'big-arch-limited': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-big-arch-June-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'mcnuggets-9': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Chicken-McNuggets-6-pieces-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
+  'mcnuggets-20-sharebox': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Chicken-McNuggets-6-pieces-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
+  'chicken-selects-5': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-3ChickenSelects-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'mozzarella-dippers-sharebox': 'https://www.mcdonalds.com/content/dam/sites/uk/nfl/publications/mozzarella-dippers-with-salsa-dip-pbfull.jpg',
+  'sprite-zero': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-MediumSpriteZero-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'fanta-orange-zero': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-MediumFantaZero-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'oasis-summer-fruits': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Oasis-Zero-Medium-sept-promo%3Aproduct-header-mobile?dpr=off&hei=476&wid=829',
+  'milkshakes-classic': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Vanilla-Milkshake-Medium-feb-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'mccafe-flat-white': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Flat-White-jan-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+  'mccafe-hot-chocolate': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Hot-Chocolate-Regular%3A1-3-product-tile-desktop?dpr=off&hei=515&wid=829',
+  'hash-brown': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202211_0035_HashBrowns_Upright_1564x1564%3Aproduct-header-mobile?dpr=off&hei=1313&wid=1313',
 };
 
 for (const item of MENU_ITEMS) {
