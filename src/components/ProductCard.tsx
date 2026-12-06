@@ -22,7 +22,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ item, onSelect }) => {
   }
   metaParts.push(`${item.calories} kcal`);
 
-  const showPhoto = Boolean(item.image) && !imgError;
+  const showPhoto = Boolean(item.image || item.imagePair) && !imgError;
 
   return (
     <article className="group flex flex-col bg-white border border-[#27251F]/12 rounded-md overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#27251F]/25">
@@ -35,13 +35,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({ item, onSelect }) => {
         {/* Visual Media Slot (4:3) */}
         <div className="relative aspect-[4/3] w-full bg-[#F7F6F3] overflow-hidden border-b border-[#27251F]/8">
           {showPhoto ? (
-            <img
-              src={item.image ?? ''}
-              alt={item.name}
-              loading="lazy"
-              onError={() => setImgError(true)}
-              className="w-full h-full object-contain bg-white p-3 transition-transform duration-300 group-hover:scale-[1.03]"
-            />
+            item.imagePair ? (
+              <div className="grid grid-cols-2 gap-2 w-full h-full p-3 bg-white">
+                {item.imagePair.map((src, index) => (
+                  <img
+                    key={index}
+                    src={src}
+                    alt={`${item.name} photo ${index + 1}`}
+                    loading="lazy"
+                    onError={() => setImgError(true)}
+                    className="w-full h-full min-w-0 object-contain"
+                  />
+                ))}
+              </div>
+            ) : (
+              <img
+                src={item.image ?? ''}
+                alt={item.name}
+                loading="lazy"
+                onError={() => setImgError(true)}
+                className="w-full h-full object-contain bg-white p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            )
           ) : (
             <MenuIllustration kind={item.illustration} title={item.name} />
           )}
