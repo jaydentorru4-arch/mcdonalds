@@ -28,7 +28,17 @@ function readImagePairs() {
   return entries;
 }
 
-const entries = [...readImageMap('VERIFIED_PRODUCT_IMAGES'), ...readImagePairs()];
+
+function readStandaloneImages() {
+  return [...source.matchAll(/^export const ([A-Z0-9_]+_IMAGE) = '(https?:\\/\\/[^']+)';$/gm)]
+    .map((match) => ({ id: `banner: ${match[1]}`, url: match[2] }));
+}
+
+const entries = [
+  ...readImageMap('VERIFIED_PRODUCT_IMAGES'),
+  ...readImagePairs(),
+  ...readStandaloneImages(),
+];
 if (entries.length === 0) throw new Error('No menu image URLs were found.');
 
 const concurrency = 5;
