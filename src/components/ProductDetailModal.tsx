@@ -77,7 +77,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 src={item.image ?? ''}
                 alt={item.name}
                 onError={() => setImgError(true)}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain bg-white p-4"
               />
             ) : (
               <div className="w-full h-72 flex items-center justify-center p-8">
