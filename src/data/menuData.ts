@@ -1099,6 +1099,7 @@ const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
   'happy-meal-mcnuggets': 'https://tastethirst.com/wp-content/uploads/2025/01/Capture73.png',
   'happy-meal-veggie-dippers': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Veggie-Dippers-2-carrot-bag-bottle-jan-promo%3Anutrition-calculator-tile',
   'signature-dip-pots': 'https://s7d1.scene7.com/is/image/mcdonalds/category_Condiments_new%3Anutrition-calculator-tile?resmode=sharp2',
+  'seasonal-limited-mcflurry': 'https://dqwtdsxpearwmkqiwglh.supabase.co/storage/v1/object/public/products/bulk/mcdonalds-everything-sundae-mcflurry.webp',
 };
 
 
