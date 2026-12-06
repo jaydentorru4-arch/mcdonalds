@@ -40,7 +40,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ item, onSelect }) => {
               alt={item.name}
               loading="lazy"
               onError={() => setImgError(true)}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              className="w-full h-full object-contain bg-white p-3 transition-transform duration-300 group-hover:scale-[1.03]"
             />
           ) : (
             <MenuIllustration kind={item.illustration} title={item.name} />
