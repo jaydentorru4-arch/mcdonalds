@@ -58,6 +58,7 @@ export interface MenuItem {
   allergens: string[];
   nutrition: NutritionInfo;
   image?: string;
+  imagePair?: [string, string];
   illustration: IllustrationKind;
   featured?: boolean;
 }
@@ -1097,13 +1098,29 @@ const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
   'breakfast-wrap': 'https://images.ladbible.com/resize?fit=contain&gravity=auto&quality=70&type=webp&url=https%3A%2F%2Fimages.ladbiblegroup.com%2Fv3%2Fassets%2Fbltcd74acc1d0a99f3a%2Fbltdaa6785c8f26cf11%2F65a4faf355c183040a1e5c71%2Fmaccies_bfast.webp&width=3840',
   'happy-meal-mcnuggets': 'https://tastethirst.com/wp-content/uploads/2025/01/Capture73.png',
   'happy-meal-veggie-dippers': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Veggie-Dippers-2-carrot-bag-bottle-jan-promo%3Anutrition-calculator-tile',
+  'signature-dip-pots': 'https://s7d1.scene7.com/is/image/mcdonalds/category_Condiments_new%3Anutrition-calculator-tile?resmode=sharp2',
+};
+
+
+const PRODUCT_IMAGE_PAIRS: Record<string, [string, string]> = {
+  'carrot-sticks-side-salad': [
+    'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-CarrotSticks-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+    'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-side-salad-jan-promo%3Anutrition-calculator-tile',
+  ],
+  'apple-pie-sugar-donut': [
+    'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-ApplePie%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
+    'https://mcdomenuuk.info/wp-content/uploads/2025/03/sugar-donut_11zon.webp',
+  ],
 };
 
 for (const item of MENU_ITEMS) {
   // Clear old broad-category assignments before applying exact product matches.
   delete item.image;
+  delete item.imagePair;
   const verifiedImage = VERIFIED_PRODUCT_IMAGES[item.id];
   if (verifiedImage) item.image = verifiedImage;
+  const pair = PRODUCT_IMAGE_PAIRS[item.id];
+  if (pair) item.imagePair = pair;
 }
 
 export const WRAP_OF_THE_DAY_SCHEDULE = [
