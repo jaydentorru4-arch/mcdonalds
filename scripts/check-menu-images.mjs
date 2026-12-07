@@ -2,7 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const menuFile = fileURLToPath(new URL('../src/data/menuData.ts', import.meta.url));
+const homeFile = fileURLToPath(new URL('../src/pages/HomePage.tsx', import.meta.url));
 const source = await readFile(menuFile, 'utf8');
+const homeSource = await readFile(homeFile, 'utf8');
 
 function readImageMap(name) {
   const start = source.indexOf(`const ${name}: Record<string, string> = {`);
@@ -36,10 +38,16 @@ function readStandaloneImages() {
   });
 }
 
+const heroStart = homeSource.indexOf('const HERO_SLIDES = [');
+const heroEnd = homeSource.indexOf('];', heroStart);
+if (heroStart < 0 || heroEnd < 0) throw new Error('Could not parse homepage hero slides');
+const heroBlock = homeSource.slice(heroStart, heroEnd + 2);
+const heroEntries = [...heroBlock.matchAll(/image: '([^']+)'/g)].map((match, index) => ({ id: `homepage hero slide ${index + 1}`, url: match[1] }));
 const entries = [
   ...readImageMap('VERIFIED_PRODUCT_IMAGES'),
   ...readImagePairs(),
   ...readStandaloneImages(),
+  ...heroEntries,
 ];
 if (entries.length === 0) throw new Error('No menu image URLs were found.');
 
