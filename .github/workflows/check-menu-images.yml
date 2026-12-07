@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "src/data/menuData.ts"
+      - "src/pages/HomePage.tsx"
       - "scripts/check-menu-images.mjs"
       - ".github/workflows/check-menu-images.yml"
   workflow_dispatch:
