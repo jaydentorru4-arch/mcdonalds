@@ -121,20 +121,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectItem }) 
     <div>
       {/* 1. CINEMATIC HERO */}
       <section className="relative bg-[#27251F] overflow-hidden">
-        <div className="relative min-h-[540px] lg:min-h-[620px] flex items-center">
+        <div
+          className="relative min-h-[540px] lg:min-h-[620px] flex items-center"
+          onMouseEnter={() => setHeroPaused(true)}
+          onMouseLeave={() => setHeroPaused(false)}
+          onFocus={() => setHeroPaused(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setHeroPaused(false);
+            }
+          }}
+        >
           <div
             className="absolute inset-0"
             role="group"
             aria-roledescription="carousel"
             aria-label="Featured McDonald's food slideshow"
-            onMouseEnter={() => setHeroPaused(true)}
-            onMouseLeave={() => setHeroPaused(false)}
-            onFocus={() => setHeroPaused(true)}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                setHeroPaused(false);
-              }
-            }}
           >
             {heroSlides.map((slide, index) => (
               <img
