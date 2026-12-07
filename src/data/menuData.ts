@@ -1103,7 +1103,7 @@ const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
   'happy-meal-veggie-dippers': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Veggie-Dippers-2-carrot-bag-bottle-jan-promo%3Anutrition-calculator-tile',
   'signature-dip-pots': 'https://s7d1.scene7.com/is/image/mcdonalds/category_Condiments_new%3Anutrition-calculator-tile?resmode=sharp2',
   'seasonal-limited-mcflurry': 'https://hips.hearstapps.com/hmg-prod/images/be0ec047-f6a7-4452-b141-8b5a94560585.jpg?crop=0.670xw%3A1.00xh%3B0.104xw%2C0&resize=980%3A%2A',
-  'chicken-selects-5': 'https://mcdsmenu.co.uk/wp-content/uploads/2026/11/5-Chicken-Selects.webp',
+  'chicken-selects-5': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-5ChickenSelects-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
 };
 
 
