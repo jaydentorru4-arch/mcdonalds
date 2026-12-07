@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { MenuItem } from '../data/menuData';
-import { MenuIllustration } from './MenuIllustration';
 
 interface ProductCardProps {
   item: MenuItem;
@@ -58,7 +57,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ item, onSelect }) => {
               />
             )
           ) : (
-            <MenuIllustration kind={item.illustration} title={item.name} />
+            <div
+              className="w-full h-full flex items-center justify-center bg-[#F7F6F3] text-[#27251F]/55 text-xs font-semibold"
+              role="img"
+              aria-label={`Photo unavailable for ${item.name}`}
+            >
+              Photo unavailable
+            </div>
           )}
 
           {item.availability === 'Limited-Time' && (
