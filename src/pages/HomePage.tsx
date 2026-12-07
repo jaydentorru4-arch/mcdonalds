@@ -58,10 +58,19 @@ const POPULAR_MEALS: PopularMealEntry[] = [
   },
 ];
 
-const HERO_FEATURED_ITEM_IDS = ['big-mac', 'mccrispy', 'mcnuggets-6', 'oreo-mcflurry', 'sausage-egg-mcmuffin'];
-const HERO_SLIDES = MENU_ITEMS
-  .filter((item) => HERO_FEATURED_ITEM_IDS.includes(item.id) && Boolean(item.image))
-  .map((item) => ({ image: item.image as string, alt: item.name, label: item.name }));
+// Genuine McDonald's product photography hosted on its official Scene7 image CDN.
+const HERO_SLIDES = [
+  {
+    image: 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-big-mac-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
+    alt: 'McDonald’s Big Mac burger',
+    label: 'Big Mac',
+  },
+  {
+    image: 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mccrispy-4%3Anutrition-calculator-tile',
+    alt: 'McDonald’s McCrispy chicken burger',
+    label: 'McCrispy',
+  },
+];
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectItem }) => {
   const [mealSize, setMealSize] = useState<'medium' | 'large'>('medium');
