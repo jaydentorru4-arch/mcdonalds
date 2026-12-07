@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   OFFICIAL_IMAGES,
@@ -143,6 +143,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const [slideIdx, setSlideIdx] = useState(0);
   const [mealSize, setMealSize] = useState<'medium' | 'large'>('medium');
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+
+    return () => window.clearTimeout(timer);
+  }, [slideIdx]);
 
   const featuredProducts = MENU_ITEMS.filter((item) => item.featured);
   const activeSlide = HERO_SLIDES[slideIdx];
