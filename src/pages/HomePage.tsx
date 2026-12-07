@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { MENU_ITEMS, MenuItem } from '../data/menuData';
-import { ProductCard } from '../components/ProductCard';
+import {
+  MENU_ITEMS,
+  MenuItem,
+  HERO_SLIDE_BIG_MAC_IMAGE,
+  HERO_SLIDE_MCCRISP_IMAGE,
+  HERO_SLIDE_MCFLURRY_IMAGE,
+  HERO_SLIDE_BREAKFAST_IMAGE,
+  FRIES_SIDES_IMAGE,
+} from '../data/menuData';
 import { PageRoute } from '../components/Navbar';
 
 interface HomePageProps {
@@ -9,446 +16,207 @@ interface HomePageProps {
   onSelectItem: (item: MenuItem) => void;
 }
 
-interface PopularMealEntry {
-  itemId: string;
-  title: string;
-  subtitle: string;
-  mediumPrice: string;
-  largePrice: string;
-  mediumKcal: number;
-  largeKcal: number;
-}
-
-const POPULAR_MEALS: PopularMealEntry[] = [
+const HERO_SLIDES = [
   {
-    itemId: 'big-mac',
-    title: 'Big Mac® Extra Value Meal',
-    subtitle: 'Big Mac®, Fries & Cold Drink',
-    mediumPrice: '~£7.09',
-    largePrice: '~£7.89',
-    mediumKcal: 830,
-    largeKcal: 937,
+    image: HERO_SLIDE_BIG_MAC_IMAGE,
+    alt: 'Big Mac burger',
+    eyebrow: 'A McDonald’s classic',
+    title: 'The Big Mac®',
+    copy: 'Two beef patties, special sauce, lettuce, cheese, pickles and onions in a sesame seed bun.',
+    action: 'Explore burgers',
+    page: 'burgers-wraps' as PageRoute,
   },
   {
-    itemId: 'mccrispy',
-    title: 'McCrispy® Extra Value Meal',
-    subtitle: 'McCrispy®, Fries & Cold Drink',
-    mediumPrice: '~£7.99',
-    largePrice: '~£8.79',
-    mediumKcal: 821,
-    largeKcal: 928,
+    image: HERO_SLIDE_MCCRISP_IMAGE,
+    alt: 'McCrispy chicken burger',
+    eyebrow: 'Crispy. Juicy. Delicious.',
+    title: 'Meet the McCrispy®',
+    copy: 'A crispy chicken breast fillet with fresh lettuce and black pepper mayo.',
+    action: 'Explore chicken',
+    page: 'burgers-wraps' as PageRoute,
   },
   {
-    itemId: 'mcnuggets-9',
-    title: '9 Chicken McNuggets® Meal',
-    subtitle: '9 McNuggets®, 2 Dips, Fries & Drink',
-    mediumPrice: '~£7.19',
-    largePrice: '~£7.99',
-    mediumKcal: 725,
-    largeKcal: 832,
+    image: HERO_SLIDE_MCFLURRY_IMAGE,
+    alt: 'Oreo McFlurry dessert',
+    eyebrow: 'Something sweet',
+    title: 'Make room for dessert',
+    copy: 'Find your favourite sweet treats, cold drinks and McCafé® drinks.',
+    action: 'Drinks & desserts',
+    page: 'drinks-desserts' as PageRoute,
   },
   {
-    itemId: 'mcplant',
-    title: 'McPlant® Extra Value Meal',
-    subtitle: 'Vegan McPlant®, Fries & Cold Drink',
-    mediumPrice: '~£6.99',
-    largePrice: '~£7.79',
-    mediumKcal: 766,
-    largeKcal: 873,
+    image: HERO_SLIDE_BREAKFAST_IMAGE,
+    alt: 'Sausage and Egg McMuffin',
+    eyebrow: 'Good mornings start here',
+    title: 'Breakfast at McDonald’s',
+    copy: 'Discover breakfast favourites, from McMuffins® to Hash Browns.',
+    action: 'Breakfast menu',
+    page: 'menu' as PageRoute,
   },
 ];
 
-// Genuine McDonald's product photography hosted on its official Scene7 image CDN.
-const HERO_SLIDES = [
-  {
-    image: 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-big-mac-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-    alt: 'McDonald’s Big Mac burger',
-    label: 'Big Mac',
-  },
-  {
-    image: 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mccrispy-4%3Anutrition-calculator-tile',
-    alt: 'McDonald’s McCrispy chicken burger',
-    label: 'McCrispy',
-  },
+const CATEGORY_LINKS = [
+  { title: 'Burgers & Wraps', detail: 'From the Big Mac® to chicken wraps', image: HERO_SLIDE_BIG_MAC_IMAGE, page: 'burgers-wraps' as PageRoute },
+  { title: 'Chicken & Sides', detail: 'McNuggets®, fries and more', image: FRIES_SIDES_IMAGE, page: 'chicken-sides' as PageRoute },
+  { title: 'Drinks & Desserts', detail: 'McFlurry®, milkshakes and McCafé®', image: HERO_SLIDE_MCFLURRY_IMAGE, page: 'drinks-desserts' as PageRoute },
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectItem }) => {
-  const [mealSize, setMealSize] = useState<'medium' | 'large'>('medium');
-  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
-  const heroSlides = HERO_SLIDES;
+  const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
-    if (heroSlides.length < 2) return;
     const timer = window.setInterval(() => {
-      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
-    }, 5000);
+      setActiveSlide((current) => (current + 1) % HERO_SLIDES.length);
+    }, 6000);
     return () => window.clearInterval(timer);
-  }, [heroSlides.length]);
+  }, []);
 
-  const showPreviousHeroSlide = () => {
-    setActiveHeroSlide((current) => (current - 1 + heroSlides.length) % heroSlides.length);
+  const slide = HERO_SLIDES[activeSlide];
+  const featuredProducts = MENU_ITEMS.filter((item) => item.featured).slice(0, 3);
+
+  const previousSlide = () => {
+    setActiveSlide((current) => (current - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  };
+  const nextSlide = () => {
+    setActiveSlide((current) => (current + 1) % HERO_SLIDES.length);
   };
 
-  const showNextHeroSlide = () => {
-    setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
-  };
-
-  const featuredProducts = MENU_ITEMS.filter((item) => item.featured);
   return (
-    <div>
-      {/* 1. CINEMATIC HERO */}
-      <section className="relative bg-[#27251F] overflow-hidden">
-        <div
-          className="relative min-h-[540px] lg:min-h-[620px] flex items-center"
-        >
-          <div
-            className="absolute inset-0"
-            role="group"
-            aria-roledescription="carousel"
-            aria-label="Featured McDonald's food slideshow"
-          >
-            {heroSlides.map((slide, index) => (
+    <div className="bg-white">
+      {/* Campaign-style hero: genuine McDonald's product photography, no generated artwork. */}
+      <section className="relative overflow-hidden bg-[#FFC72C]">
+        <div className="mx-auto grid min-h-[480px] max-w-7xl grid-cols-1 items-center gap-4 px-5 py-10 sm:px-8 lg:min-h-[570px] lg:grid-cols-2 lg:gap-8 lg:px-12 lg:py-12">
+          <div className="relative z-10 order-2 max-w-xl pb-12 lg:order-1 lg:pb-0">
+            <p className="mb-4 text-sm font-extrabold uppercase tracking-[0.12em] text-[#27251F]">{slide.eyebrow}</p>
+            <h1 className="mb-5 max-w-lg text-5xl font-black leading-[0.98] tracking-tight text-[#27251F] sm:text-6xl lg:text-7xl">{slide.title}</h1>
+            <p className="mb-8 max-w-md text-base leading-relaxed text-[#27251F] sm:text-lg">{slide.copy}</p>
+            <button
+              type="button"
+              onClick={() => onNavigate(slide.page)}
+              className="inline-flex min-h-12 items-center gap-3 bg-[#DA291C] px-7 py-3.5 text-sm font-extrabold text-white transition-colors hover:bg-[#27251F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#27251F]"
+            >
+              {slide.action}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="relative order-1 flex min-h-[250px] items-center justify-center lg:order-2 lg:min-h-[430px]">
+            {HERO_SLIDES.map((item, index) => (
               <img
-                key={slide.image}
-                src={slide.image}
-                alt={slide.alt}
+                key={item.image}
+                src={item.image}
+                alt={item.alt}
                 loading={index === 0 ? 'eager' : 'lazy'}
-                fetchPriority={index === 0 ? 'high' : 'auto'}
-                onError={(event) => {
-                  event.currentTarget.style.visibility = 'hidden';
-                }}
-                aria-hidden={activeHeroSlide !== index}
-                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${
-                  activeHeroSlide === index ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Measured contrast scrim */}
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[#27251F]/92 via-[#27251F]/70 to-[#27251F]/25"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
-            <div className="max-w-2xl">
-              <p className="text-sm font-bold text-[#FFC72C] tracking-wide mb-3">
-                McDonald&apos;s UK Menu · 100% British &amp; Irish Beef
-              </p>
-
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.06] tracking-tight mb-5 [text-wrap:balance]">
-                Britain&apos;s Iconic Favourites, Freshly Made.
-              </h1>
-
-              <p className="text-base sm:text-lg text-white/90 leading-relaxed mb-8 max-w-xl">
-                From the legendary Big Mac® and crispy chicken breast McCrispy® to Saver Menu staples starting from £1.19 and freshly ground McCafé® coffee.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('menu')}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-extrabold bg-[#FFC72C] text-[#27251F] hover:bg-white transition-colors duration-150 rounded-md whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  <span>Explore Menu</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onNavigate('burgers-wraps')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-bold border-2 border-white text-white hover:bg-white hover:text-[#27251F] transition-colors duration-150 rounded-md whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC72C]"
-                >
-                  <span>Burgers &amp; Wraps</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div className="absolute bottom-5 right-4 sm:right-8 z-20 flex items-center gap-2">
-            <span className="mr-1 text-xs font-semibold text-white drop-shadow" aria-live="polite">
-              {heroSlides[activeHeroSlide]?.label ?? 'McDonald’s favourites'} · {activeHeroSlide + 1}/{heroSlides.length}
-            </span>
-            <button
-              type="button"
-              onClick={showPreviousHeroSlide}
-              aria-label="Previous hero slide"
-              className="w-9 h-9 flex items-center justify-center border border-white/80 bg-[#27251F]/55 text-white hover:bg-white hover:text-[#27251F] transition-colors"
-            >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={showNextHeroSlide}
-              aria-label="Next hero slide"
-              className="w-9 h-9 flex items-center justify-center border border-white/80 bg-[#27251F]/55 text-white hover:bg-white hover:text-[#27251F] transition-colors"
-            >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="absolute bottom-6 left-4 sm:left-8 z-20 flex items-center gap-2" aria-label="Choose slideshow image">
-            {heroSlides.map((slide, index) => (
-              <button
-                key={slide.image}
-                type="button"
-                onClick={() => setActiveHeroSlide(index)}
-                aria-label={`Show slide ${index + 1}: ${slide.label}`}
-                aria-current={activeHeroSlide === index ? 'true' : undefined}
-                className={`h-1.5 transition-all duration-300 ${
-                  activeHeroSlide === index ? 'w-8 bg-[#FFC72C]' : 'w-4 bg-white/70 hover:bg-white'
-                }`}
+                onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
+                className={`absolute inset-0 m-auto h-full max-h-[440px] w-full object-contain transition-opacity duration-500 ${activeSlide === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                aria-hidden={activeSlide !== index}
               />
             ))}
           </div>
         </div>
+
+        <div className="absolute bottom-4 left-5 z-20 flex items-center gap-2 sm:left-8 lg:left-[max(3rem,calc((100vw-80rem)/2))]">
+          {HERO_SLIDES.map((item, index) => (
+            <button
+              key={item.title}
+              type="button"
+              onClick={() => setActiveSlide(index)}
+              aria-label={`Show ${item.title} slide`}
+              aria-current={activeSlide === index ? 'true' : undefined}
+              className={`h-1.5 transition-all ${activeSlide === index ? 'w-9 bg-[#27251F]' : 'w-5 bg-[#27251F]/35 hover:bg-[#27251F]/70'}`}
+            />
+          ))}
+        </div>
+        <div className="absolute bottom-3 right-4 z-20 flex gap-2 sm:right-8">
+          <button type="button" onClick={previousSlide} aria-label="Previous promotion" className="flex h-9 w-9 items-center justify-center border border-[#27251F]/60 text-[#27251F] transition-colors hover:bg-[#27251F] hover:text-white">
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button type="button" onClick={nextSlide} aria-label="Next promotion" className="flex h-9 w-9 items-center justify-center border border-[#27251F]/60 text-[#27251F] transition-colors hover:bg-[#27251F] hover:text-white">
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
       </section>
 
-      {/* 2. FEATURED PRODUCTS */}
-      <section className="bg-white py-16 lg:py-20 border-b border-[#27251F]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      {/* Quick route into the real menu categories. */}
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#DA291C]">Take your pick</p>
+            <h2 className="text-3xl font-black tracking-tight text-[#27251F] sm:text-4xl">Explore our menu</h2>
+          </div>
+          <button type="button" onClick={() => onNavigate('menu')} className="inline-flex items-center gap-2 text-sm font-bold text-[#27251F] underline decoration-[#DA291C] decoration-2 underline-offset-4 hover:text-[#DA291C]">
+            View full menu <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {CATEGORY_LINKS.map((category) => (
+            <button
+              key={category.title}
+              type="button"
+              onClick={() => onNavigate(category.page)}
+              className="group flex min-h-[280px] flex-col border-b-4 border-[#FFC72C] bg-[#F8F7F4] text-left transition-colors hover:bg-[#FFF4CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DA291C]"
+            >
+              <div className="flex h-52 items-center justify-center overflow-hidden bg-white p-5">
+                <img src={category.image} alt="" loading="lazy" className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" />
+              </div>
+              <div className="flex flex-1 items-center justify-between gap-4 px-5 py-5">
+                <div>
+                  <h3 className="text-xl font-extrabold text-[#27251F]">{category.title}</h3>
+                  <p className="mt-1 text-sm text-[#27251F]/70">{category.detail}</p>
+                </div>
+                <ArrowRight className="h-5 w-5 shrink-0 text-[#DA291C]" />
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured menu items use the actual product images already stored in the menu data. */}
+      <section className="bg-[#F8F7F4] py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold text-[#DA291C] mb-2">
-                Core Permanent Menu
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-black text-[#27251F] tracking-tight [text-wrap:balance]">
-                Signature Menu Icons
-              </h2>
+              <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#DA291C]">A few favourites</p>
+              <h2 className="text-3xl font-black tracking-tight text-[#27251F] sm:text-4xl">Fan favourites</h2>
             </div>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('menu')}
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#DA291C] hover:text-[#27251F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>View full UK menu</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <button type="button" onClick={() => onNavigate('menu')} className="inline-flex items-center gap-2 text-sm font-bold text-[#27251F] underline decoration-[#DA291C] decoration-2 underline-offset-4 hover:text-[#DA291C]">
+              See everything <ArrowRight className="h-4 w-4" />
             </button>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 gap-0 border-y border-[#27251F]/15 sm:grid-cols-2 lg:grid-cols-3">
             {featuredProducts.map((item) => (
-              <ProductCard key={item.id} item={item} onSelect={onSelectItem} />
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectItem(item)}
+                className="group flex min-h-[300px] flex-col border-b border-[#27251F]/15 bg-white p-5 text-left transition-colors hover:bg-[#FFF9E8] sm:border-r lg:border-b-0"
+              >
+                <div className="flex h-48 items-center justify-center">
+                  {item.image ? <img src={item.image} alt={item.name} loading="lazy" className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105" /> : <span className="text-sm text-[#27251F]/50">Image unavailable</span>}
+                </div>
+                <div className="mt-auto flex w-full items-end justify-between gap-3 pt-4">
+                  <div>
+                    <h3 className="text-lg font-extrabold text-[#27251F] group-hover:text-[#DA291C]">{item.name}</h3>
+                    <p className="mt-1 text-sm text-[#27251F]/65">{item.price}</p>
+                  </div>
+                  <ArrowRight className="mb-1 h-5 w-5 shrink-0 text-[#DA291C]" />
+                </div>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. POPULAR MEALS SECTION (MCDONALD'S RED EDITORIAL BAND) */}
-      <section className="bg-[#DA291C] text-white py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold text-[#FFC72C] mb-2">
-                Extra Value Meals · Served Daily from 11:00am
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-black text-white tracking-tight [text-wrap:balance]">
-                Popular Meals Across the UK
-              </h2>
-            </div>
-
-            {/* Interactive Meal Size Toggle */}
-            <div
-              className="inline-flex p-1 bg-[#27251F]/25 rounded-md self-start md:self-auto"
-              role="group"
-              aria-label="Select meal size"
-            >
-              <button
-                type="button"
-                onClick={() => setMealSize('medium')}
-                className={`px-4 py-2 text-xs sm:text-sm font-bold rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  mealSize === 'medium'
-                    ? 'bg-[#FFC72C] text-[#27251F]'
-                    : 'text-white hover:bg-white/10'
-                }`}
-              >
-                Medium Meal
-              </button>
-              <button
-                type="button"
-                onClick={() => setMealSize('large')}
-                className={`px-4 py-2 text-xs sm:text-sm font-bold rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  mealSize === 'large'
-                    ? 'bg-[#FFC72C] text-[#27251F]'
-                    : 'text-white hover:bg-white/10'
-                }`}
-              >
-                Large Meal
-              </button>
-            </div>
+      {/* Brand feature band: restrained colours and a direct route to more information. */}
+      <section className="bg-[#27251F] text-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center lg:px-12">
+          <div className="max-w-2xl">
+            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#FFC72C]">More to enjoy</p>
+            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">There’s more to McDonald’s</h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80">Find out more about our food, our ingredients and the people behind your favourites.</p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {POPULAR_MEALS.map((meal) => {
-              const linkedItem = MENU_ITEMS.find((i) => i.id === meal.itemId);
-              const displayPrice =
-                mealSize === 'medium' ? meal.mediumPrice : meal.largePrice;
-              const displayKcal =
-                mealSize === 'medium' ? meal.mediumKcal : meal.largeKcal;
-
-              return (
-                <button
-                  key={meal.itemId}
-                  type="button"
-                  onClick={() => linkedItem && onSelectItem(linkedItem)}
-                  className="text-left bg-white text-[#27251F] p-6 rounded-md border border-[#27251F]/10 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC72C]"
-                >
-                  <div>
-                    <p className="text-xs font-semibold text-[#DA291C] mb-2 tabular-nums">
-                      {mealSize === 'medium' ? 'Medium' : 'Large'} · {displayKcal} kcal (approx.)
-                    </p>
-                    <h3 className="font-display text-lg font-extrabold text-[#27251F] mb-2 leading-snug">
-                      {meal.title}
-                    </h3>
-                    <p className="text-sm text-[#27251F]/75 leading-relaxed mb-5">
-                      {meal.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#27251F]/10 flex items-center justify-between">
-                    <span className="text-lg font-extrabold text-[#27251F] tabular-nums">
-                      {displayPrice}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#DA291C]">
-                      <span>Inspect main</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. LATEST PROMOTIONS & MENU SPOTLIGHTS (GOLDEN YELLOW + BLACK EDITORIAL BAND) */}
-      <section className="bg-[#FFC72C] text-[#27251F] py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-bold text-[#27251F] mb-2">
-              Current UK Highlights &amp; Daily Value
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-black text-[#27251F] tracking-tight [text-wrap:balance]">
-              Latest Promotions &amp; Menu Times
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {/* Promo 1: Wrap of the Day */}
-            <div className="bg-white p-7 sm:p-8 rounded-md border border-[#27251F]/15 flex flex-col justify-between">
-              <div>
-                <p className="text-xs font-bold text-[#DA291C] mb-2">
-                  Daily Promotion · Permanent Wraps
-                </p>
-                <h3 className="font-display text-2xl font-black text-[#27251F] mb-3">
-                  Wrap of the Day — £1.99
-                </h3>
-                <p className="text-sm sm:text-base text-[#27251F]/80 leading-relaxed mb-6">
-                  Enjoy a rotating daily Big Flavour Wrap for £1.99 standalone, including The Sweet Chilli Chicken One, The BBQ &amp; Bacon Chicken One, and the vegan Spicy Veggie One.
-                </p>
-              </div>
-              <div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('burgers-wraps')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold bg-[#27251F] text-white hover:bg-[#DA291C] transition-colors rounded-md cursor-pointer"
-                >
-                  <span>See weekly wrap schedule</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            {/* Promo 2: Saver Menu */}
-            <div className="bg-[#27251F] text-white p-7 sm:p-8 rounded-md flex flex-col justify-between">
-              <div>
-                <p className="text-xs font-bold text-[#FFC72C] mb-2">
-                  Everyday Value · Starting From £1.19
-                </p>
-                <h3 className="font-display text-2xl font-black text-white mb-3">
-                  The McDonald&apos;s Saver Menu®
-                </h3>
-                <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-6">
-                  Classic favourites at smaller prices — featuring the Hamburger (from £1.19), Cheeseburger (from £1.39), Mayo Chicken, Small Fries, Double Cheeseburger, and Mini McFlurry®.
-                </p>
-              </div>
-              <div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('menu', { categoryFilter: 'saver' })}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold bg-[#FFC72C] text-[#27251F] hover:bg-white transition-colors rounded-md cursor-pointer"
-                >
-                  <span>Browse Saver Menu</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            {/* Promo 3: Limited-Time Items */}
-            <div className="bg-white p-7 sm:p-8 rounded-md border border-[#27251F]/15 flex flex-col justify-between">
-              <div>
-                <p className="text-xs font-bold text-[#DA291C] mb-2">
-                  Limited-Time Promotional Lineup
-                </p>
-                <h3 className="font-display text-2xl font-black text-[#27251F] mb-3">
-                  Mozzarella Dippers &amp; Limited Editions
-                </h3>
-                <p className="text-sm sm:text-base text-[#27251F]/80 leading-relaxed mb-6">
-                  Alongside our permanent core menu, explore seasonal UK promotional favourites such as crispy Mozzarella Dippers, limited-edition McCrispy® builds, and seasonal McFlurry® flavours.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('chicken-sides')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold bg-[#DA291C] text-white hover:bg-[#27251F] transition-colors rounded-md cursor-pointer"
-                >
-                  <span>Chicken &amp; Sides</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('drinks-desserts')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold border border-[#27251F] text-[#27251F] hover:bg-[#27251F] hover:text-white transition-colors rounded-md cursor-pointer"
-                >
-                  <span>Drinks &amp; Desserts</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Promo 4: Breakfast & UK Sourcing */}
-            <div className="bg-white p-7 sm:p-8 rounded-md border border-[#27251F]/15 flex flex-col justify-between">
-              <div>
-                <p className="text-xs font-bold text-[#DA291C] mb-2">
-                  Breakfast Until 11:00am · UK Sourcing
-                </p>
-                <h3 className="font-display text-2xl font-black text-[#27251F] mb-3">
-                  McMuffins® &amp; Our 1974 UK Heritage
-                </h3>
-                <p className="text-sm sm:text-base text-[#27251F]/80 leading-relaxed mb-6">
-                  Start your morning with RSPCA Assured free-range egg McMuffins® until 11:00am, or read how we partner with 23,000+ British and Irish farmers under our Plan for Change.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('menu', { categoryFilter: 'breakfast' })}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold bg-[#27251F] text-white hover:bg-[#DA291C] transition-colors rounded-md cursor-pointer"
-                >
-                  <span>Breakfast Menu</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold border border-[#27251F] text-[#27251F] hover:bg-[#27251F] hover:text-white transition-colors rounded-md cursor-pointer"
-                >
-                  <span>About McDonald&apos;s UK</span>
-                </button>
-              </div>
-            </div>
-          </div>
+          <button type="button" onClick={() => onNavigate('about')} className="inline-flex min-h-12 items-center gap-3 bg-[#FFC72C] px-7 py-3.5 text-sm font-extrabold text-[#27251F] transition-colors hover:bg-white">
+            About McDonald’s <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
       </section>
     </div>
