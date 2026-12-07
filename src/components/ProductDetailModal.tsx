@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { X, ArrowRight } from 'lucide-react';
 import { MenuItem, MENU_ITEMS } from '../data/menuData';
-import { MenuIllustration } from './MenuIllustration';
 
 interface ProductDetailModalProps {
   item: MenuItem | null;
@@ -94,8 +93,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 />
               )
             ) : (
-              <div className="w-full h-72 flex items-center justify-center p-8">
-                <MenuIllustration kind={item.illustration} title={item.name} />
+              <div className="w-full min-h-[260px] flex items-center justify-center p-8 bg-[#F7F6F3] text-[#27251F]/55 text-sm font-semibold">
+                Photo unavailable
               </div>
             )}
           </div>
