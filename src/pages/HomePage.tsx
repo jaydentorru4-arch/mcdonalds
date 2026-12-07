@@ -1,14 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import {
-  HERO_IMAGE,
-  HERO_SLIDE_BIG_MAC_IMAGE,
-  HERO_SLIDE_MCCRISP_IMAGE,
-  HERO_SLIDE_MCFLURRY_IMAGE,
-  HERO_SLIDE_BREAKFAST_IMAGE,
-  MENU_ITEMS,
-  MenuItem,
-} from '../data/menuData';
+import { MENU_ITEMS, MenuItem } from '../data/menuData';
 import { ProductCard } from '../components/ProductCard';
 import { PageRoute } from '../components/Navbar';
 
@@ -66,172 +58,184 @@ const POPULAR_MEALS: PopularMealEntry[] = [
   },
 ];
 
+const HERO_FEATURED_ITEM_IDS = [
+  'big-mac',
+  'mccrispy',
+  'mcnuggets-6',
+  'oreo-mcflurry',
+  'sausage-egg-mcmuffin',
+];
+
+const HERO_FEATURED_ITEMS = MENU_ITEMS.filter(
+  (item) => HERO_FEATURED_ITEM_IDS.includes(item.id) && Boolean(item.image)
+);
+
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectItem }) => {
   const [mealSize, setMealSize] = useState<'medium' | 'large'>('medium');
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
+  const [heroImageFailed, setHeroImageFailed] = useState(false);
 
-  const heroSlides = [
-    {
-      image: HERO_IMAGE,
-      alt: "McDonald's Saver Bundle meal",
-      label: 'Everyday favourites',
-    },
-    {
-      image: HERO_SLIDE_BIG_MAC_IMAGE,
-      alt: 'McDonald’s Big Mac burger',
-      label: 'The Big Mac',
-    },
-    {
-      image: HERO_SLIDE_MCCRISP_IMAGE,
-      alt: 'McDonald’s McCrispy chicken sandwich',
-      label: 'Crispy chicken favourites',
-    },
-    {
-      image: HERO_SLIDE_MCFLURRY_IMAGE,
-      alt: 'McDonald’s Oreo McFlurry',
-      label: 'A sweet treat',
-    },
-    {
-      image: HERO_SLIDE_BREAKFAST_IMAGE,
-      alt: 'McDonald’s Sausage and Egg McMuffin',
-      label: 'Breakfast favourites',
-    },
-  ];
+  const currentHeroItem = HERO_FEATURED_ITEMS[activeHeroSlide] ?? MENU_ITEMS[0];
 
   useEffect(() => {
-    if (heroPaused) return;
+    if (heroPaused || HERO_FEATURED_ITEMS.length < 2) return;
     const timer = window.setInterval(() => {
-      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
-    }, 5500);
+      setActiveHeroSlide((current) => (current + 1) % HERO_FEATURED_ITEMS.length);
+    }, 6000);
     return () => window.clearInterval(timer);
-  }, [heroPaused, heroSlides.length]);
+  }, [heroPaused, activeHeroSlide]);
 
-  const showPreviousHeroSlide = () => {
-    setActiveHeroSlide((current) => (current - 1 + heroSlides.length) % heroSlides.length);
+  useEffect(() => {
+    setHeroImageFailed(false);
+  }, [currentHeroItem.id]);
+
+  const showPreviousHeroItem = () => {
+    setActiveHeroSlide((current) =>
+      (current - 1 + HERO_FEATURED_ITEMS.length) % HERO_FEATURED_ITEMS.length
+    );
   };
 
-  const showNextHeroSlide = () => {
-    setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
+  const showNextHeroItem = () => {
+    setActiveHeroSlide((current) => (current + 1) % HERO_FEATURED_ITEMS.length);
   };
 
   const featuredProducts = MENU_ITEMS.filter((item) => item.featured);
-
   return (
     <div>
-      {/* 1. CINEMATIC HERO */}
-      <section className="relative bg-[#27251F] overflow-hidden">
-        <div
-          className="relative min-h-[540px] lg:min-h-[620px] flex items-center"
-          onMouseEnter={() => setHeroPaused(true)}
-          onMouseLeave={() => setHeroPaused(false)}
-          onFocus={() => setHeroPaused(true)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-              setHeroPaused(false);
-            }
-          }}
-        >
+      {/* 1. FEATURED MENU BANNER */}
+      <section className="bg-[#27251F] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <div
-            className="absolute inset-0"
-            role="group"
+            className="relative overflow-hidden border border-[#FFC72C]/35 bg-[#27251F]"
+            role="region"
             aria-roledescription="carousel"
-            aria-label="Featured McDonald's food slideshow"
+            aria-label="Featured menu items"
+            onMouseEnter={() => setHeroPaused(true)}
+            onMouseLeave={() => setHeroPaused(false)}
+            onFocus={() => setHeroPaused(true)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                setHeroPaused(false);
+              }
+            }}
           >
-            {heroSlides.map((slide, index) => (
-              <img
-                key={slide.image}
-                src={slide.image}
-                alt={slide.alt}
-                loading={index === 0 ? 'eager' : 'lazy'}
-                fetchPriority={index === 0 ? 'high' : 'auto'}
-                onError={(event) => {
-                  event.currentTarget.style.visibility = 'hidden';
-                }}
-                aria-hidden={activeHeroSlide !== index}
-                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${
-                  activeHeroSlide === index ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Measured contrast scrim */}
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[#27251F]/92 via-[#27251F]/70 to-[#27251F]/25"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
-            <div className="max-w-2xl">
-              <p className="text-sm font-bold text-[#FFC72C] tracking-wide mb-3">
-                McDonald&apos;s UK Menu · 100% British &amp; Irish Beef
-              </p>
-
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.06] tracking-tight mb-5 [text-wrap:balance]">
-                Britain&apos;s Iconic Favourites, Freshly Made.
-              </h1>
-
-              <p className="text-base sm:text-lg text-white/90 leading-relaxed mb-8 max-w-xl">
-                From the legendary Big Mac® and crispy chicken breast McCrispy® to Saver Menu staples starting from £1.19 and freshly ground McCafé® coffee.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('menu')}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-extrabold bg-[#FFC72C] text-[#27251F] hover:bg-white transition-colors duration-150 rounded-md whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[580px] lg:min-h-[540px]">
+              <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-14">
+                <p className="text-xs sm:text-sm font-extrabold tracking-[0.16em] text-[#FFC72C] uppercase mb-3">
+                  Featured menu · {currentHeroItem.subCategory}
+                </p>
+                <p className="text-sm font-semibold text-white/75 mb-3">
+                  A closer look at a McDonald&apos;s favourite
+                </p>
+                <h1
+                  key={currentHeroItem.id}
+                  className="font-display text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.04] tracking-tight mb-5"
+                  aria-live="polite"
                 >
-                  <span>Explore Menu</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                  {currentHeroItem.name}
+                </h1>
+                <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mb-6 line-clamp-4">
+                  {currentHeroItem.description}
+                </p>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate('burgers-wraps')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-bold border-2 border-white text-white hover:bg-white hover:text-[#27251F] transition-colors duration-150 rounded-md whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC72C]"
-                >
-                  <span>Burgers &amp; Wraps</span>
-                </button>
+                <div className="flex items-center gap-5 sm:gap-7 mb-7">
+                  <div>
+                    <p className="text-[11px] text-white/60 uppercase tracking-wider mb-1">From</p>
+                    <p className="text-2xl font-black text-[#FFC72C] tabular-nums">
+                      {currentHeroItem.price}
+                    </p>
+                  </div>
+                  <div className="h-10 w-px bg-white/25" aria-hidden="true" />
+                  <div>
+                    <p className="text-[11px] text-white/60 uppercase tracking-wider mb-1">Energy</p>
+                    <p className="text-lg font-bold text-white tabular-nums">
+                      {currentHeroItem.calories} kcal
+                    </p>
+                  </div>
+                  <div className="h-10 w-px bg-white/25 hidden sm:block" aria-hidden="true" />
+                  <p className="text-xs sm:text-sm font-semibold text-white/75 hidden sm:block">
+                    {currentHeroItem.availability}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 mb-8">
+                  <button
+                    type="button"
+                    onClick={() => onSelectItem(currentHeroItem)}
+                    className="inline-flex items-center gap-2.5 px-5 py-3 bg-[#FFC72C] text-[#27251F] text-sm font-extrabold hover:bg-white transition-colors cursor-pointer"
+                  >
+                    <span>View item</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('menu')}
+                    className="inline-flex items-center gap-2 px-5 py-3 border border-white/75 text-white text-sm font-bold hover:bg-white hover:text-[#27251F] transition-colors cursor-pointer"
+                  >
+                    Explore full menu
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between gap-4 max-w-sm">
+                  <div className="flex items-center gap-2" aria-label="Choose featured menu item">
+                    {HERO_FEATURED_ITEMS.map((item, index) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setActiveHeroSlide(index)}
+                        aria-label={`Show ${item.name}`}
+                        aria-current={activeHeroSlide === index ? 'true' : undefined}
+                        className={`h-1.5 transition-all duration-300 ${
+                          activeHeroSlide === index ? 'w-9 bg-[#FFC72C]' : 'w-4 bg-white/45 hover:bg-white'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-xs font-semibold text-white/70 tabular-nums">
+                    {activeHeroSlide + 1} / {HERO_FEATURED_ITEMS.length}
+                  </span>
+                </div>
+              </div>
+
+              <div className="relative flex min-h-[300px] sm:min-h-[380px] lg:min-h-0 items-center justify-center bg-[#F7F6F3]">
+                <div className="absolute top-5 left-5 z-10 bg-[#DA291C] text-white px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider">
+                  On the menu
+                </div>
+                {!heroImageFailed && currentHeroItem.image ? (
+                  <img
+                    key={currentHeroItem.id}
+                    src={currentHeroItem.image}
+                    alt={currentHeroItem.name}
+                    loading="eager"
+                    onError={() => setHeroImageFailed(true)}
+                    className="w-full h-full max-h-[520px] object-contain p-7 sm:p-10 lg:p-12 transition-opacity duration-500"
+                  />
+                ) : (
+                  <div className="px-8 text-center text-[#27251F]/65 text-sm">
+                    Product photo unavailable
+                  </div>
+                )}
+                <div className="absolute bottom-5 right-5 z-10 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={showPreviousHeroItem}
+                    aria-label="Previous featured menu item"
+                    className="w-10 h-10 flex items-center justify-center bg-[#27251F] text-white border border-[#27251F] hover:bg-[#DA291C] transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNextHeroItem}
+                    aria-label="Next featured menu item"
+                    className="w-10 h-10 flex items-center justify-center bg-[#27251F] text-white border border-[#27251F] hover:bg-[#DA291C] transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className="absolute bottom-5 right-4 sm:right-8 z-20 flex items-center gap-2">
-            <span className="mr-1 text-xs font-semibold text-white drop-shadow" aria-live="polite">
-              {heroSlides[activeHeroSlide].label} · {activeHeroSlide + 1}/{heroSlides.length}
-            </span>
-            <button
-              type="button"
-              onClick={showPreviousHeroSlide}
-              aria-label="Previous hero slide"
-              className="w-9 h-9 flex items-center justify-center border border-white/80 bg-[#27251F]/55 text-white hover:bg-white hover:text-[#27251F] transition-colors"
-            >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={showNextHeroSlide}
-              aria-label="Next hero slide"
-              className="w-9 h-9 flex items-center justify-center border border-white/80 bg-[#27251F]/55 text-white hover:bg-white hover:text-[#27251F] transition-colors"
-            >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="absolute bottom-6 left-4 sm:left-8 z-20 flex items-center gap-2" aria-label="Choose slideshow image">
-            {heroSlides.map((slide, index) => (
-              <button
-                key={slide.image}
-                type="button"
-                onClick={() => setActiveHeroSlide(index)}
-                aria-label={`Show slide ${index + 1}: ${slide.label}`}
-                aria-current={activeHeroSlide === index ? 'true' : undefined}
-                className={`h-1.5 transition-all duration-300 ${
-                  activeHeroSlide === index ? 'w-8 bg-[#FFC72C]' : 'w-4 bg-white/70 hover:bg-white'
-                }`}
-              />
-            ))}
           </div>
         </div>
       </section>
