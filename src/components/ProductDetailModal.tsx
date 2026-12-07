@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, ArrowRight } from 'lucide-react';
 import { MenuItem, MENU_ITEMS } from '../data/menuData';
+import { MenuIllustration } from './MenuIllustration';
 
 interface ProductDetailModalProps {
   item: MenuItem | null;
@@ -40,7 +41,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     (other) => other.category === item.category && other.id !== item.id
   ).slice(0, 3);
 
-  const showPhoto = Boolean(item.image || item.imagePair) && !imgError;
+  const showPhoto = Boolean(item.image) && !imgError;
 
   const metaParts: string[] = [item.subCategory, item.availability];
   if (item.dietary.length > 0) {
@@ -70,31 +71,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2">
           {/* Left Visual Column */}
-          <div className="bg-[#F7F6F3] flex items-center justify-center min-h-[260px] md:min-h-[380px] border-b md:border-b-0 md:border-r border-[#27251F]/10 overflow-hidden">
+          <div className="bg-white flex items-center justify-center min-h-[260px] md:min-h-[380px] border-b md:border-b-0 md:border-r border-[#27251F]/10 overflow-hidden p-6">
             {showPhoto ? (
-              item.imagePair ? (
-                <div className="grid grid-cols-2 gap-2 w-full h-full p-4 bg-white">
-                  {item.imagePair.map((src, index) => (
-                    <img
-                      key={index}
-                      src={src}
-                      alt={`${item.name} photo ${index + 1}`}
-                      onError={() => setImgError(true)}
-                      className="w-full h-full min-w-0 object-contain"
-                    />
-                  ))}
-                </div>
-              ) : (
-                <img
-                  src={item.image ?? ''}
-                  alt={item.name}
-                  onError={() => setImgError(true)}
-                  className="w-full h-full object-contain bg-white p-4"
-                />
-              )
+              <img
+                src={item.image}
+                alt={item.name}
+                referrerPolicy="no-referrer"
+                onError={() => setImgError(true)}
+                className="w-full max-h-[320px] object-contain"
+              />
             ) : (
-              <div className="w-full min-h-[260px] flex items-center justify-center p-8 bg-[#F7F6F3] text-[#27251F]/55 text-sm font-semibold">
-                Photo unavailable
+              <div className="w-full h-72 flex items-center justify-center p-8">
+                <MenuIllustration kind={item.illustration} title={item.name} />
               </div>
             )}
           </div>

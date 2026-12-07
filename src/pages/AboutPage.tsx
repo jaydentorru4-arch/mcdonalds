@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { BREAKFAST_SOURCING_IMAGE } from '../data/menuData';
+import { OFFICIAL_IMAGES } from '../data/menuData';
 
 const UK_TIMELINE = [
   {
@@ -63,7 +63,6 @@ const SOURCING_PILLARS = [
 ];
 
 export const AboutPage: React.FC = () => {
-  const [heroImgErr, setHeroImgErr] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState('Menu & Nutrition');
@@ -84,41 +83,46 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="bg-white min-h-screen">
       {/* Documentary Editorial Hero */}
-      <section className="relative bg-[#27251F] text-white overflow-hidden">
-        <div className="relative min-h-[420px] flex items-center">
-          {!heroImgErr ? (
+      <section className="bg-[#27251F] text-white">
+        <div className="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-6 px-4 sm:px-6 lg:px-10 py-14 lg:py-20 flex flex-col justify-center">
+            <p className="text-xs font-bold text-[#FFC72C] mb-3">
+              Since October 1974 · Woolwich to Nationwide
+            </p>
+            <h1 className="font-display text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight mb-4 [text-wrap:balance]">
+              About McDonald&apos;s UK
+            </h1>
+            <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-xl">
+              For over five decades, McDonald&apos;s UK has partnered with British and Irish farmers, local franchise owners, and communities across more than 1,400 restaurants.
+            </p>
+          </div>
+
+          <div className="lg:col-span-6 bg-white p-6 sm:p-10 grid grid-cols-3 gap-4 items-center">
             <img
-              src={BREAKFAST_SOURCING_IMAGE}
-              alt="McDonald's Sausage and Egg McMuffin breakfast sandwich"
-              onError={() => setHeroImgErr(true)}
-              className="absolute inset-0 w-full h-full object-cover"
+              src={OFFICIAL_IMAGES.sausageMcMuffin}
+              alt="Official McDonald’s UK Sausage & Egg McMuffin made with free-range British eggs"
+              referrerPolicy="no-referrer"
+              className="w-full max-h-[210px] object-contain"
             />
-          ) : (
-            <div className="absolute inset-0 bg-[#27251F]" aria-hidden="true" />
-          )}
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[#27251F]/92 via-[#27251F]/75 to-[#27251F]/35"
-            aria-hidden="true"
-          />
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold text-[#FFC72C] mb-3">
-                Since October 1974 · Woolwich to Nationwide
-              </p>
-              <h1 className="font-display text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight mb-4 [text-wrap:balance]">
-                About McDonald&apos;s UK
-              </h1>
-              <p className="text-base sm:text-lg text-white/90 leading-relaxed">
-                For over five decades, McDonald&apos;s UK has partnered with British and Irish farmers, local franchise owners, and communities across more than 1,400 restaurants.
-              </p>
-            </div>
+            <img
+              src={OFFICIAL_IMAGES.bigMac}
+              alt="Official McDonald’s UK Big Mac made with 100% British and Irish beef"
+              referrerPolicy="no-referrer"
+              className="w-full max-h-[230px] object-contain"
+            />
+            <img
+              src={OFFICIAL_IMAGES.mcCafeFlatWhite}
+              alt="Official McDonald’s UK McCafé Flat White"
+              referrerPolicy="no-referrer"
+              className="w-full max-h-[210px] object-contain"
+            />
           </div>
         </div>
       </section>
 
       {/* Company History Timeline */}
       <section className="py-16 lg:py-20 border-b border-[#27251F]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-bold text-[#DA291C] mb-2">
               Company History
@@ -132,7 +136,7 @@ export const AboutPage: React.FC = () => {
             {UK_TIMELINE.map((milestone) => (
               <div
                 key={milestone.year}
-                className="bg-[#F7F6F3] p-6 rounded-md border border-[#27251F]/12 flex flex-col"
+                className="bg-[#F7F6F3] p-6 rounded-[4px] border border-[#27251F]/12 flex flex-col"
               >
                 <div className="font-display text-2xl font-black text-[#DA291C] mb-2 tabular-nums">
                   {milestone.year}
@@ -151,7 +155,7 @@ export const AboutPage: React.FC = () => {
 
       {/* Food Quality & Sourcing */}
       <section className="bg-[#FFC72C] text-[#27251F] py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-bold text-[#DA291C] mb-2">
               Food Quality &amp; British Sourcing
@@ -165,7 +169,7 @@ export const AboutPage: React.FC = () => {
             {SOURCING_PILLARS.map((pillar) => (
               <div
                 key={pillar.title}
-                className="bg-white p-6 rounded-md border border-[#27251F]/15"
+                className="bg-white p-6 rounded-[4px] border border-[#27251F]/15"
               >
                 <div className="text-xs font-extrabold text-[#DA291C] mb-2">
                   {pillar.metric}
@@ -184,7 +188,7 @@ export const AboutPage: React.FC = () => {
 
       {/* Sustainability — Plan for Change */}
       <section className="bg-[#DA291C] text-white py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
             <p className="text-xs font-bold text-[#FFC72C] mb-2">
               Sustainability Strategy
@@ -198,7 +202,7 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div className="bg-[#27251F] p-6 rounded-md">
+            <div className="bg-[#27251F] p-6 rounded-[4px]">
               <div className="font-display text-2xl font-black text-[#FFC72C] mb-2 tabular-nums">
                 2040
               </div>
@@ -210,7 +214,7 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-[#27251F] p-6 rounded-md">
+            <div className="bg-[#27251F] p-6 rounded-[4px]">
               <div className="font-display text-2xl font-black text-[#FFC72C] mb-2">
                 Farm Forward
               </div>
@@ -222,7 +226,7 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-[#27251F] p-6 rounded-md">
+            <div className="bg-[#27251F] p-6 rounded-[4px]">
               <div className="font-display text-2xl font-black text-[#FFC72C] mb-2">
                 Packaging
               </div>
@@ -239,7 +243,7 @@ export const AboutPage: React.FC = () => {
 
       {/* Contact Information & Customer Inquiry Form */}
       <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5 space-y-6">
             <div>
               <p className="text-xs font-bold text-[#DA291C] mb-2">
@@ -253,7 +257,7 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-[#F7F6F3] p-6 rounded-md border border-[#27251F]/12 space-y-4 text-sm">
+            <div className="bg-[#F7F6F3] p-6 rounded-[4px] border border-[#27251F]/12 space-y-4 text-sm">
               <div>
                 <div className="font-bold text-[#27251F]">McDonald&apos;s Restaurants Ltd (UK Head Office)</div>
                 <div className="text-[#27251F]/75">
@@ -276,13 +280,13 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="bg-[#F7F6F3] p-6 sm:p-8 rounded-md border border-[#27251F]/12">
+            <div className="bg-[#F7F6F3] p-6 sm:p-8 rounded-[4px] border border-[#27251F]/12">
               <h3 className="font-display text-xl font-black text-[#27251F] mb-5">
                 Send a Customer Enquiry
               </h3>
 
               {submitted ? (
-                <div className="bg-white p-6 rounded-md border border-[#27251F]/15 space-y-4">
+                <div className="bg-white p-6 rounded-[4px] border border-[#27251F]/15 space-y-4">
                   <div className="flex items-center gap-3 text-[#27251F]">
                     <CheckCircle2 className="w-6 h-6 text-[#DA291C] shrink-0" aria-hidden="true" />
                     <span className="font-display text-lg font-black">
@@ -300,7 +304,7 @@ export const AboutPage: React.FC = () => {
                       setEmail('');
                       setMessage('');
                     }}
-                    className="px-4 py-2 text-xs font-bold bg-[#27251F] text-[#FFC72C] rounded-md hover:bg-[#DA291C] hover:text-white transition-colors cursor-pointer"
+                    className="px-4 py-2 text-xs font-bold bg-[#27251F] text-[#FFC72C] rounded-[4px] hover:bg-[#DA291C] hover:text-white transition-colors cursor-pointer"
                   >
                     Send another message
                   </button>
@@ -327,7 +331,7 @@ export const AboutPage: React.FC = () => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Alex Morgan"
-                        className="w-full h-11 px-3.5 bg-white border border-[#27251F]/20 rounded-md text-sm text-[#27251F] focus:outline-none focus:border-[#DA291C]"
+                        className="w-full h-11 px-3.5 bg-white border border-[#27251F]/20 rounded-[4px] text-sm text-[#27251F] focus:outline-none focus:border-[#DA291C]"
                       />
                     </div>
                     <div>
@@ -340,7 +344,7 @@ export const AboutPage: React.FC = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="alex@example.co.uk"
-                        className="w-full h-11 px-3.5 bg-white border border-[#27251F]/20 rounded-md text-sm text-[#27251F] focus:outline-none focus:border-[#DA291C]"
+                        className="w-full h-11 px-3.5 bg-white border border-[#27251F]/20 rounded-[4px] text-sm text-[#27251F] focus:outline-none focus:border-[#DA291C]"
                       />
                     </div>
                   </div>
@@ -353,7 +357,7 @@ export const AboutPage: React.FC = () => {
                       id="contact-topic"
                       value={topic}
                       onChange={(e) => setTopic(e.target.value)}
-                      className="w-full h-11 px-3.5 bg-white border border-[#27251F]/20 rounded-md text-sm text-[#27251F] focus:outline-none focus:border-[#DA291C]"
+                      className="w-full h-11 px-3.5 bg-white border border-[#27251F]/20 rounded-[4px] text-sm text-[#27251F] focus:outline-none focus:border-[#DA291C]"
                     >
                       <option value="Menu & Nutrition">Menu &amp; Nutrition</option>
                       <option value="Allergens & Dietary">Allergens &amp; Dietary</option>
@@ -372,13 +376,13 @@ export const AboutPage: React.FC = () => {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Write your question for McDonald's UK..."
-                      className="w-full p-3.5 bg-white border border-[#27251F]/20 rounded-md text-sm text-[#27251F] focus:outline-none focus:border-[#DA291C]"
+                      className="w-full p-3.5 bg-white border border-[#27251F]/20 rounded-[4px] text-sm text-[#27251F] focus:outline-none focus:border-[#DA291C]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="px-6 py-3 text-sm font-extrabold bg-[#DA291C] text-white hover:bg-[#27251F] transition-colors rounded-md cursor-pointer"
+                    className="px-6 py-3 text-sm font-extrabold bg-[#DA291C] text-white hover:bg-[#27251F] transition-colors rounded-[4px] cursor-pointer"
                   >
                     Submit Enquiry
                   </button>

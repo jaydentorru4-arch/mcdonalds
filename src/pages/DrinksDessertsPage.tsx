@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
-  DRINKS_DESSERTS_IMAGE,
+  OFFICIAL_IMAGES,
   MENU_ITEMS,
   MenuItem,
 } from '../data/menuData';
@@ -31,7 +31,6 @@ export const DrinksDessertsPage: React.FC<DrinksDessertsPageProps> = ({
   onSelectItem,
 }) => {
   const [activeSub, setActiveSub] = useState<DrinksSubFilter>('All');
-  const [heroImgErr, setHeroImgErr] = useState(false);
   const [coffeeSize, setCoffeeSize] = useState<'regular' | 'large'>('regular');
 
   const drinksItems = useMemo(
@@ -48,7 +47,7 @@ export const DrinksDessertsPage: React.FC<DrinksDessertsPageProps> = ({
     <div className="bg-white min-h-screen">
       {/* Split Editorial Hero */}
       <section className="bg-[#FFC72C] text-[#27251F]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch">
+        <div className="max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch">
           <div className="px-4 sm:px-6 lg:px-10 py-14 lg:py-20 flex flex-col justify-center">
             <p className="text-xs font-bold text-[#DA291C] mb-3">
               McCafé® Barista · Refreshments · Soft-Serve
@@ -61,7 +60,7 @@ export const DrinksDessertsPage: React.FC<DrinksDessertsPageProps> = ({
             </p>
 
             {/* Interactive McCafé Size Preview */}
-            <div className="bg-white p-4 rounded-md border border-[#27251F]/15 max-w-md">
+            <div className="bg-white p-4 rounded-[4px] border border-[#27251F]/15 max-w-md">
               <div className="flex items-center justify-between gap-3 mb-2">
                 <span className="text-xs font-extrabold text-[#27251F]">
                   McCafé® Coffee Size Guide
@@ -99,26 +98,32 @@ export const DrinksDessertsPage: React.FC<DrinksDessertsPageProps> = ({
             </div>
           </div>
 
-          <div className="relative min-h-[280px] lg:min-h-full bg-[#27251F] overflow-hidden">
-            {!heroImgErr ? (
-              <img
-                src={DRINKS_DESSERTS_IMAGE}
-                alt="McDonald's Oreo McFlurry with cookie pieces and soft-serve ice cream"
-                onError={() => setHeroImgErr(true)}
-                className="w-full h-full lg:h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-[#FFC72C] font-display font-black text-2xl">
-                Drinks &amp; Desserts
-              </div>
-            )}
+          <div className="bg-white p-6 sm:p-10 grid grid-cols-3 gap-4 items-center border-b border-[#27251F]/10">
+            <img
+              src={OFFICIAL_IMAGES.oreoMcFlurry}
+              alt="Official McDonald’s UK Oreo McFlurry"
+              referrerPolicy="no-referrer"
+              className="w-full max-h-[220px] object-contain"
+            />
+            <img
+              src={OFFICIAL_IMAGES.milkshake}
+              alt="Official McDonald’s UK Strawberry Milkshake"
+              referrerPolicy="no-referrer"
+              className="w-full max-h-[250px] object-contain"
+            />
+            <img
+              src={OFFICIAL_IMAGES.mcCafeLatte}
+              alt="Official McDonald’s UK McCafé Latte"
+              referrerPolicy="no-referrer"
+              className="w-full max-h-[220px] object-contain"
+            />
           </div>
         </div>
       </section>
 
       {/* Filter Bar */}
       <section className="bg-[#F7F6F3] border-b border-[#27251F]/10 py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Drinks and Desserts categories">
             {SUB_FILTERS.map((sub) => {
               const active = activeSub === sub;
@@ -129,7 +134,7 @@ export const DrinksDessertsPage: React.FC<DrinksDessertsPageProps> = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveSub(sub)}
-                  className={`px-4 py-2 text-xs sm:text-sm font-bold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-4 py-2 text-xs sm:text-sm font-bold rounded-[4px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-[#DA291C] text-white'
                       : 'bg-white text-[#27251F] border border-[#27251F]/15 hover:border-[#DA291C]'
@@ -149,7 +154,7 @@ export const DrinksDessertsPage: React.FC<DrinksDessertsPageProps> = ({
 
       {/* Product Grid */}
       <section className="py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {visibleItems.map((item) => (
               <ProductCard key={item.id} item={item} onSelect={onSelectItem} />

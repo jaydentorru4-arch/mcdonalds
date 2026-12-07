@@ -3,6 +3,7 @@ import { ArrowUp } from 'lucide-react';
 import { Navbar, PageRoute } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ProductDetailModal } from './components/ProductDetailModal';
+import { OrderLocateModal } from './components/OrderLocateModal';
 import { MenuItem } from './data/menuData';
 import { HomePage } from './pages/HomePage';
 import { FullMenuPage } from './pages/FullMenuPage';
@@ -47,6 +48,7 @@ export default function App() {
   );
   const [focusMenuSearch, setFocusMenuSearch] = useState(false);
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
+  const [orderModalOpen, setOrderModalOpen] = useState(false);
   const [showFloatingTop, setShowFloatingTop] = useState(false);
 
   useEffect(() => {
@@ -112,6 +114,7 @@ export default function App() {
           <HomePage
             onNavigate={handleNavigate}
             onSelectItem={setSelectedItem}
+            onOpenOrderModal={() => setOrderModalOpen(true)}
           />
         );
     }
@@ -119,18 +122,26 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#27251F]">
-      <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
+      <Navbar
+        currentPage={currentPage}
+        onNavigate={handleNavigate}
+        onOpenOrderModal={() => setOrderModalOpen(true)}
+      />
 
       <main className="flex-1">{renderPage()}</main>
 
-      <Footer onNavigate={handleNavigate} onScrollToTop={handleScrollToTop} />
+      <Footer
+        onNavigate={handleNavigate}
+        onOpenOrderModal={() => setOrderModalOpen(true)}
+        onScrollToTop={handleScrollToTop}
+      />
 
       {showFloatingTop && (
         <button
           type="button"
           onClick={handleScrollToTop}
           aria-label="Back to top"
-          className="fixed bottom-5 right-5 z-30 w-11 h-11 flex items-center justify-center rounded-md bg-[#27251F] text-[#FFC72C] border border-[#FFC72C] shadow-lg hover:bg-[#DA291C] hover:text-white hover:border-[#DA291C] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DA291C]"
+          className="fixed bottom-5 right-5 z-30 w-11 h-11 flex items-center justify-center rounded-[4px] bg-[#27251F] text-[#FFC72C] border border-[#FFC72C] shadow-lg hover:bg-[#DA291C] hover:text-white hover:border-[#DA291C] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DA291C]"
         >
           <ArrowUp className="w-5 h-5" aria-hidden="true" />
         </button>
@@ -140,6 +151,12 @@ export default function App() {
         item={selectedItem}
         onClose={() => setSelectedItem(null)}
         onSelectItem={setSelectedItem}
+      />
+
+      <OrderLocateModal
+        open={orderModalOpen}
+        onClose={() => setOrderModalOpen(false)}
+        onNavigate={handleNavigate}
       />
     </div>
   );

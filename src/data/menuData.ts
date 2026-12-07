@@ -23,6 +23,7 @@ export type IllustrationKind =
   | 'salad-fruit'
   | 'dips'
   | 'cold-drink'
+  | 'water-bottle'
   | 'milkshake'
   | 'mccafe'
   | 'mcflurry'
@@ -58,21 +59,32 @@ export interface MenuItem {
   allergens: string[];
   nutrition: NutritionInfo;
   image?: string;
-  imagePair?: [string, string];
   illustration: IllustrationKind;
   featured?: boolean;
 }
 
-export const HERO_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/saver-bundle-pbfull%3A1-column-desktop?resmode=sharp2';
-export const HERO_SLIDE_BIG_MAC_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-big-mac-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822';
-export const HERO_SLIDE_MCCRISP_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mccrispy-4%3Anutrition-calculator-tile';
-export const HERO_SLIDE_MCFLURRY_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-OreoMcFlurry-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822';
-export const HERO_SLIDE_BREAKFAST_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Sausage-Egg-McMuffin-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829';
-export const BURGER_SPOTLIGHT_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-big-mac-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822';
-export const CHICKEN_SPOTLIGHT_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mccrispy-4%3Anutrition-calculator-tile';
-export const FRIES_SIDES_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202002_8932_MediumFries_1564x1564-1%3Anutrition-calculator-tile?fmt=png-alpha&resmode=sharp2';
-export const DRINKS_DESSERTS_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-OreoMcFlurry-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822';
-export const BREAKFAST_SOURCING_IMAGE = 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Sausage-Egg-McMuffin-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829';
+const img = (slug: string) => `/src/assets/images/menu/${slug}.jpg`;
+
+export const OFFICIAL_IMAGES = {
+  bigMac: img('big-mac'),
+  quarterPounder: img('quarter-pounder-cheese'),
+  mcCrispy: img('mccrispy'),
+  mcPlant: img('mcplant'),
+  friesMedium: img('fries-medium'),
+  friesLarge: img('fries-large'),
+  mcnuggets6: img('mcnuggets-6'),
+  mcnuggets20: img('mcnuggets-20-sharebox'),
+  mozzarellaDippers: img('mozzarella-dippers'),
+  mozzarellaSharebox: img('mozzarella-dippers-sharebox'),
+  cocaCola: img('coca-cola-classic'),
+  milkshake: img('milkshakes-classic'),
+  mcCafeLatte: img('mccafe-latte-cappuccino'),
+  mcCafeFlatWhite: img('mccafe-flat-white'),
+  oreoMcFlurry: img('oreo-mcflurry'),
+  sausageMcMuffin: img('sausage-egg-mcmuffin'),
+  hashBrown: img('hash-brown'),
+  happyMeal: img('happy-meal'),
+};
 
 export const MENU_ITEMS: MenuItem[] = [
   // =========================================================================
@@ -92,7 +104,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£7.09 · Large Meal ~£7.89',
     allergens: ['Wheat', 'Milk', 'Egg', 'Sesame', 'Mustard'],
     nutrition: { energyKcal: 493, fatG: 24, saturatesG: 9.2, carbsG: 43, sugarsG: 8.5, proteinG: 26, saltG: 2.2 },
-    image: BURGER_SPOTLIGHT_IMAGE,
+    image: img('big-mac'),
     illustration: 'double-beef',
     featured: true,
   },
@@ -110,6 +122,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£7.09 · Large Meal ~£7.89',
     allergens: ['Wheat', 'Milk', 'Sesame', 'Mustard'],
     nutrition: { energyKcal: 518, fatG: 27, saturatesG: 13, carbsG: 37, sugarsG: 9.1, proteinG: 31, saltG: 2.5 },
+    image: img('quarter-pounder-cheese'),
     illustration: 'beef-classic',
   },
   {
@@ -126,6 +139,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£8.19 · Large Meal ~£8.99',
     allergens: ['Wheat', 'Milk', 'Sesame', 'Mustard'],
     nutrition: { energyKcal: 750, fatG: 42, saturatesG: 20, carbsG: 38, sugarsG: 9.4, proteinG: 53, saltG: 3.3 },
+    image: img('double-quarter-pounder-cheese'),
     illustration: 'double-beef',
   },
   {
@@ -143,6 +157,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Saver Menu favourite · Available standalone',
     allergens: ['Wheat', 'Milk', 'Mustard'],
     nutrition: { energyKcal: 444, fatG: 23, saturatesG: 12, carbsG: 32, sugarsG: 7.4, proteinG: 26, saltG: 2.3 },
+    image: img('double-cheeseburger'),
     illustration: 'double-beef',
   },
   {
@@ -160,6 +175,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Saver Menu favourite · Available standalone',
     allergens: ['Wheat', 'Milk', 'Mustard'],
     nutrition: { energyKcal: 579, fatG: 32, saturatesG: 16, carbsG: 33, sugarsG: 7.5, proteinG: 38, saltG: 2.8 },
+    image: img('triple-cheeseburger'),
     illustration: 'double-beef',
   },
   {
@@ -177,6 +193,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Saver Menu item',
     allergens: ['Wheat', 'Milk', 'Mustard'],
     nutrition: { energyKcal: 472, fatG: 25, saturatesG: 12, carbsG: 33, sugarsG: 7.5, proteinG: 29, saltG: 2.6 },
+    image: img('bacon-double-cheeseburger'),
     illustration: 'double-beef',
   },
   {
@@ -194,6 +211,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Saver Menu · Also available in Happy Meal®',
     allergens: ['Wheat', 'Milk', 'Mustard'],
     nutrition: { energyKcal: 298, fatG: 12, saturatesG: 5.9, carbsG: 31, sugarsG: 7.0, proteinG: 16, saltG: 1.6 },
+    image: img('cheeseburger'),
     illustration: 'beef-classic',
   },
   {
@@ -211,6 +229,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Saver Menu entry item · Also in Happy Meal®',
     allergens: ['Wheat', 'Mustard'],
     nutrition: { energyKcal: 250, fatG: 8.3, saturatesG: 3.3, carbsG: 30, sugarsG: 6.5, proteinG: 13, saltG: 1.2 },
+    image: img('hamburger'),
     illustration: 'beef-classic',
   },
 
@@ -231,7 +250,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£7.99 · Large Meal ~£8.79',
     allergens: ['Wheat', 'Egg', 'Mustard', 'Soya'],
     nutrition: { energyKcal: 484, fatG: 20, saturatesG: 2.7, carbsG: 50, sugarsG: 4.8, proteinG: 26, saltG: 2.0 },
-    image: CHICKEN_SPOTLIGHT_IMAGE,
+    image: img('mccrispy'),
     illustration: 'chicken-burger',
     featured: true,
   },
@@ -249,6 +268,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£7.69 · Large Meal ~£8.49',
     allergens: ['Wheat', 'Egg', 'Sesame', 'Mustard'],
     nutrition: { energyKcal: 481, fatG: 21, saturatesG: 2.9, carbsG: 48, sugarsG: 5.2, proteinG: 25, saltG: 2.1 },
+    image: img('mcspicy'),
     illustration: 'chicken-burger',
   },
   {
@@ -265,6 +285,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£6.69 · Large Meal ~£7.49',
     allergens: ['Wheat', 'Egg', 'Sesame', 'Mustard'],
     nutrition: { energyKcal: 388, fatG: 16, saturatesG: 2.2, carbsG: 41, sugarsG: 5.1, proteinG: 19, saltG: 1.5 },
+    image: img('mcchicken-sandwich'),
     illustration: 'chicken-burger',
   },
   {
@@ -282,6 +303,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Saver Menu favourite',
     allergens: ['Wheat', 'Egg', 'Mustard'],
     nutrition: { energyKcal: 342, fatG: 15, saturatesG: 2.1, carbsG: 37, sugarsG: 4.5, proteinG: 14, saltG: 1.4 },
+    image: img('mayo-chicken'),
     illustration: 'chicken-burger',
   },
   {
@@ -298,6 +320,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£6.69 · Large Meal ~£7.49',
     allergens: ['Fish', 'Wheat', 'Milk', 'Egg', 'Mustard'],
     nutrition: { energyKcal: 329, fatG: 13, saturatesG: 2.7, carbsG: 36, sugarsG: 4.3, proteinG: 15, saltG: 1.5 },
+    image: img('filet-o-fish'),
     illustration: 'fish-burger',
   },
   {
@@ -314,6 +337,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£6.99 · Large Meal ~£7.79',
     allergens: ['Wheat', 'Sesame', 'Mustard', 'Soya'],
     nutrition: { energyKcal: 429, fatG: 19, saturatesG: 5.5, carbsG: 42, sugarsG: 8.6, proteinG: 20, saltG: 2.0 },
+    image: img('mcplant'),
     illustration: 'plant-burger',
   },
   {
@@ -330,6 +354,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£6.49',
     allergens: ['Wheat', 'Egg', 'Sesame', 'Mustard'],
     nutrition: { energyKcal: 377, fatG: 16, saturatesG: 1.9, carbsG: 49, sugarsG: 5.3, proteinG: 8.5, saltG: 1.4 },
+    image: img('vegetable-deluxe'),
     illustration: 'plant-burger',
   },
 
@@ -352,6 +377,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Wrap of the Day £1.99 on Mon & Sat · Medium Meal ~£5.99',
     allergens: ['Wheat', 'Egg', 'Mustard'],
     nutrition: { energyKcal: 474, fatG: 17, saturatesG: 2.3, carbsG: 56, sugarsG: 10, proteinG: 24, saltG: 1.9 },
+    image: img('sweet-chilli-chicken-one'),
     illustration: 'wrap',
   },
   {
@@ -370,6 +396,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Wrap of the Day £1.99 on Tue & Fri · Medium Meal ~£5.99',
     allergens: ['Wheat', 'Egg', 'Mustard'],
     nutrition: { energyKcal: 496, fatG: 18, saturatesG: 3.1, carbsG: 54, sugarsG: 8.9, proteinG: 27, saltG: 2.2 },
+    image: img('bbq-bacon-chicken-one'),
     illustration: 'wrap',
   },
   {
@@ -388,6 +415,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Wrap of the Day £1.99 on Wed & Sun · Medium Meal ~£5.99',
     allergens: ['Wheat'],
     nutrition: { energyKcal: 363, fatG: 11, saturatesG: 1.5, carbsG: 57, sugarsG: 7.1, proteinG: 7.9, saltG: 1.5 },
+    image: img('spicy-veggie-one'),
     illustration: 'wrap',
   },
   {
@@ -406,6 +434,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Wrap of the Day £1.99 on Thu · Medium Meal ~£5.99',
     allergens: ['Wheat', 'Egg', 'Milk', 'Mustard'],
     nutrition: { energyKcal: 505, fatG: 20, saturatesG: 3.4, carbsG: 53, sugarsG: 4.9, proteinG: 27, saltG: 2.3 },
+    image: img('caesar-bacon-chicken-one'),
     illustration: 'wrap',
   },
   {
@@ -423,6 +452,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Saver Menu snack option',
     allergens: ['Wheat', 'Egg', 'Mustard'],
     nutrition: { energyKcal: 285, fatG: 12, saturatesG: 1.8, carbsG: 31, sugarsG: 2.6, proteinG: 13, saltG: 1.1 },
+    image: img('snack-wrap'),
     illustration: 'wrap',
   },
   {
@@ -439,6 +469,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Limited-Time Promotional Menu · Subject to local availability',
     allergens: ['Wheat', 'Milk', 'Egg', 'Sesame', 'Mustard'],
     nutrition: { energyKcal: 1057, fatG: 61, saturatesG: 22, carbsG: 67, sugarsG: 12, proteinG: 57, saltG: 4.1 },
+    image: img('big-arch-limited'),
     illustration: 'double-beef',
   },
   {
@@ -455,6 +486,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Limited-Time Promotional Menu',
     allergens: ['Wheat', 'Milk', 'Egg', 'Mustard', 'Soya'],
     nutrition: { energyKcal: 562, fatG: 24, saturatesG: 4.8, carbsG: 55, sugarsG: 8.2, proteinG: 30, saltG: 2.4 },
+    image: img('mccrispy-bbq-smokehouse'),
     illustration: 'chicken-burger',
   },
 
@@ -475,6 +507,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£6.59 · Includes 1 Dip',
     allergens: ['Wheat', 'Celery'],
     nutrition: { energyKcal: 259, fatG: 13, saturatesG: 1.7, carbsG: 17, sugarsG: 0.5, proteinG: 16, saltG: 0.72 },
+    image: img('mcnuggets-6'),
     illustration: 'nuggets',
   },
   {
@@ -491,6 +524,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£7.19 · Includes 2 Dips',
     allergens: ['Wheat', 'Celery'],
     nutrition: { energyKcal: 388, fatG: 20, saturatesG: 2.5, carbsG: 26, sugarsG: 0.7, proteinG: 24, saltG: 1.1 },
+    image: img('mcnuggets-9'),
     illustration: 'nuggets',
   },
   {
@@ -507,6 +541,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Includes 4 Dip Pots',
     allergens: ['Wheat', 'Celery'],
     nutrition: { energyKcal: 863, fatG: 44, saturatesG: 5.5, carbsG: 58, sugarsG: 1.6, proteinG: 54, saltG: 2.4 },
+    image: img('mcnuggets-20-sharebox'),
     illustration: 'nuggets',
   },
   {
@@ -523,6 +558,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£6.49 · Includes 1 Dip',
     allergens: ['Wheat', 'Gluten'],
     nutrition: { energyKcal: 359, fatG: 18, saturatesG: 2.3, carbsG: 25, sugarsG: 0.6, proteinG: 23, saltG: 1.5 },
+    image: img('chicken-selects-3'),
     illustration: 'selects',
   },
   {
@@ -539,6 +575,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Medium Meal ~£7.79 · Includes 2 Dips',
     allergens: ['Wheat', 'Gluten'],
     nutrition: { energyKcal: 599, fatG: 30, saturatesG: 3.8, carbsG: 42, sugarsG: 1.0, proteinG: 39, saltG: 2.5 },
+    image: img('chicken-selects-5'),
     illustration: 'selects',
   },
   {
@@ -555,6 +592,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Sharing Box · Includes 4 Dip Pots',
     allergens: ['Wheat', 'Celery'],
     nutrition: { energyKcal: 1236, fatG: 62, saturatesG: 7.9, carbsG: 85, sugarsG: 2.2, proteinG: 78, saltG: 4.4 },
+    image: img('chicken-sharebox'),
     illustration: 'selects',
   },
   {
@@ -571,7 +609,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Included in Medium Extra Value Meals',
     allergens: ['None'],
     nutrition: { energyKcal: 337, fatG: 17, saturatesG: 1.5, carbsG: 42, sugarsG: 0.4, proteinG: 3.4, saltG: 0.62 },
-    image: FRIES_SIDES_IMAGE,
+    image: img('fries-medium'),
     illustration: 'fries',
     featured: true,
   },
@@ -589,6 +627,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Included in Large Extra Value Meals',
     allergens: ['None'],
     nutrition: { energyKcal: 444, fatG: 22, saturatesG: 2.0, carbsG: 55, sugarsG: 0.5, proteinG: 4.5, saltG: 0.82 },
+    image: img('fries-large'),
     illustration: 'fries',
   },
   {
@@ -606,6 +645,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Saver Menu & Happy Meal® side',
     allergens: ['None'],
     nutrition: { energyKcal: 237, fatG: 12, saturatesG: 1.1, carbsG: 29, sugarsG: 0.3, proteinG: 2.4, saltG: 0.44 },
+    image: img('fries-small'),
     illustration: 'fries',
   },
   {
@@ -622,6 +662,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Promotional Side · Also available as a 9-piece ShareBox',
     allergens: ['Milk', 'Wheat'],
     nutrition: { energyKcal: 287, fatG: 16, saturatesG: 8.6, carbsG: 23, sugarsG: 2.8, proteinG: 13, saltG: 1.3 },
+    image: img('mozzarella-dippers'),
     illustration: 'dippers',
   },
   {
@@ -638,6 +679,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Promotional ShareBox · Includes 3 Salsa Dips',
     allergens: ['Milk', 'Wheat'],
     nutrition: { energyKcal: 861, fatG: 48, saturatesG: 26, carbsG: 69, sugarsG: 8.4, proteinG: 39, saltG: 3.9 },
+    image: img('mozzarella-dippers-sharebox'),
     illustration: 'dippers',
   },
   {
@@ -654,6 +696,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Available as Medium Meal or Happy Meal®',
     allergens: ['None'],
     nutrition: { energyKcal: 325, fatG: 13, saturatesG: 1.1, carbsG: 43, sugarsG: 3.4, proteinG: 6.2, saltG: 1.2 },
+    image: img('veggie-dippers-4'),
     illustration: 'dippers',
   },
   {
@@ -670,6 +713,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Available as a meal side swap',
     allergens: ['None'],
     nutrition: { energyKcal: 34, fatG: 0.2, saturatesG: 0.0, carbsG: 6.6, sugarsG: 5.8, proteinG: 0.8, saltG: 0.06 },
+    image: img('carrot-sticks-side-salad'),
     illustration: 'salad-fruit',
   },
   {
@@ -685,6 +729,7 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: ['Vegetarian'],
     allergens: ['Mustard (varies by dip)'],
     nutrition: { energyKcal: 45, fatG: 0.3, saturatesG: 0.0, carbsG: 10, sugarsG: 8.5, proteinG: 0.3, saltG: 0.5 },
+    image: img('signature-dip-pots'),
     illustration: 'dips',
   },
 
@@ -705,6 +750,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Included in Extra Value Meals',
     allergens: ['None'],
     nutrition: { energyKcal: 170, fatG: 0, saturatesG: 0, carbsG: 42, sugarsG: 42, proteinG: 0, saltG: 0 },
+    image: img('coca-cola-classic'),
     illustration: 'cold-drink',
   },
   {
@@ -721,6 +767,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Included in Extra Value Meals',
     allergens: ['None'],
     nutrition: { energyKcal: 4, fatG: 0, saturatesG: 0, carbsG: 0, sugarsG: 0, proteinG: 0, saltG: 0.05 },
+    image: img('sprite-zero'),
     illustration: 'cold-drink',
   },
   {
@@ -737,6 +784,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Included in Extra Value Meals',
     allergens: ['None'],
     nutrition: { energyKcal: 16, fatG: 0, saturatesG: 0, carbsG: 3.1, sugarsG: 3.1, proteinG: 0, saltG: 0.04 },
+    image: img('fanta-orange-zero'),
     illustration: 'cold-drink',
   },
   {
@@ -753,6 +801,58 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Available in Small, Medium & Large',
     allergens: ['None'],
     nutrition: { energyKcal: 64, fatG: 0, saturatesG: 0, carbsG: 16, sugarsG: 16, proteinG: 0, saltG: 0.08 },
+    image: img('oasis-summer-fruits'),
+    illustration: 'cold-drink',
+  },
+  {
+    id: 'tropicana-orange-juice',
+    name: 'Tropicana® Orange Juice',
+    category: 'drinks-desserts',
+    subCategory: 'Cold Soft Drinks',
+    description:
+      '100% pure pressed orange juice, served chilled in a convenient bottle.',
+    price: '~£1.99',
+    calories: 112,
+    availability: 'Permanent',
+    dietary: ['Vegan', 'Vegetarian'],
+    mealOption: 'Available for Breakfast & Main Menu',
+    allergens: ['None'],
+    nutrition: { energyKcal: 112, fatG: 0, saturatesG: 0, carbsG: 24, sugarsG: 24, proteinG: 1.8, saltG: 0 },
+    image: img('tropicana-orange-juice'),
+    illustration: 'cold-drink',
+  },
+  {
+    id: 'organic-milk',
+    name: 'Organic Semi-Skimmed Milk',
+    category: 'drinks-desserts',
+    subCategory: 'Cold Soft Drinks',
+    description:
+      'Chilled bottle of 100% organic British semi-skimmed cow’s milk — a popular Happy Meal® and Breakfast drink choice.',
+    price: '~£1.29',
+    calories: 123,
+    availability: 'Permanent',
+    dietary: ['Vegetarian'],
+    mealOption: 'Included in Happy Meal® & Breakfast',
+    allergens: ['Milk'],
+    nutrition: { energyKcal: 123, fatG: 4.5, saturatesG: 2.8, carbsG: 12, sugarsG: 12, proteinG: 8.8, saltG: 0.28 },
+    image: img('organic-milk'),
+    illustration: 'cold-drink',
+  },
+  {
+    id: 'robinsons-fruit-shoot',
+    name: 'Robinsons® Fruit Shoot Apple & Blackcurrant',
+    category: 'drinks-desserts',
+    subCategory: 'Cold Soft Drinks',
+    description:
+      'Still apple and blackcurrant fruit drink with real fruit juice and no added sugar.',
+    price: '~£1.59',
+    calories: 14,
+    availability: 'Permanent',
+    dietary: ['Vegan', 'Vegetarian'],
+    mealOption: 'Included in Happy Meal® drink options',
+    allergens: ['None'],
+    nutrition: { energyKcal: 14, fatG: 0, saturatesG: 0, carbsG: 2.6, sugarsG: 2.4, proteinG: 0, saltG: 0.04 },
+    image: img('robinsons-fruit-shoot'),
     illustration: 'cold-drink',
   },
   {
@@ -769,7 +869,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Available standalone or with any meal',
     allergens: ['None'],
     nutrition: { energyKcal: 0, fatG: 0, saturatesG: 0, carbsG: 0, sugarsG: 0, proteinG: 0, saltG: 0 },
-    illustration: 'cold-drink',
+    illustration: 'water-bottle',
   },
   {
     id: 'milkshakes-classic',
@@ -785,6 +885,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Upgrade any Extra Value Meal drink',
     allergens: ['Milk'],
     nutrition: { energyKcal: 382, fatG: 9.8, saturatesG: 6.3, carbsG: 63, sugarsG: 54, proteinG: 9.5, saltG: 0.45 },
+    image: img('milkshakes-classic'),
     illustration: 'milkshake',
   },
   {
@@ -801,6 +902,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Freshly ground to order',
     allergens: ['Milk'],
     nutrition: { energyKcal: 76, fatG: 3.1, saturatesG: 2.0, carbsG: 6.8, sugarsG: 6.7, proteinG: 5.1, saltG: 0.14 },
+    image: img('mccafe-flat-white'),
     illustration: 'mccafe',
   },
   {
@@ -817,6 +919,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Regular & Large sizes available',
     allergens: ['Milk'],
     nutrition: { energyKcal: 132, fatG: 5.2, saturatesG: 3.4, carbsG: 12, sugarsG: 12, proteinG: 8.8, saltG: 0.24 },
+    image: img('mccafe-latte-cappuccino'),
     illustration: 'mccafe',
   },
   {
@@ -833,6 +936,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Regular & Large sizes available',
     allergens: ['Milk'],
     nutrition: { energyKcal: 162, fatG: 5.1, saturatesG: 3.3, carbsG: 22, sugarsG: 20, proteinG: 6.6, saltG: 0.26 },
+    image: img('mccafe-hot-chocolate'),
     illustration: 'mccafe',
   },
   {
@@ -850,9 +954,8 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Mini Oreo® McFlurry® available on Saver Menu (~£1.59)',
     allergens: ['Milk', 'Wheat', 'Soya'],
     nutrition: { energyKcal: 258, fatG: 8.6, saturatesG: 4.9, carbsG: 40, sugarsG: 31, proteinG: 5.2, saltG: 0.34 },
-    image: DRINKS_DESSERTS_IMAGE,
+    image: img('oreo-mcflurry'),
     illustration: 'mcflurry',
-    featured: true,
   },
   {
     id: 'smarties-maltesers-mcflurry',
@@ -869,6 +972,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Regular & Mini Saver sizes',
     allergens: ['Milk', 'Wheat', 'Barley'],
     nutrition: { energyKcal: 299, fatG: 9.7, saturatesG: 6.0, carbsG: 47, sugarsG: 39, proteinG: 5.6, saltG: 0.22 },
+    image: img('smarties-maltesers-mcflurry'),
     illustration: 'mcflurry',
   },
   {
@@ -885,6 +989,24 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Limited-Time Seasonal Dessert',
     allergens: ['Milk', 'Wheat', 'Soya'],
     nutrition: { energyKcal: 325, fatG: 11, saturatesG: 6.4, carbsG: 50, sugarsG: 41, proteinG: 5.8, saltG: 0.28 },
+    image: img('seasonal-limited-mcflurry'),
+    illustration: 'mcflurry',
+  },
+  {
+    id: 'ice-cream-cone',
+    name: 'Vanilla Soft-Serve Ice Cream Cone',
+    category: 'drinks-desserts',
+    subCategory: 'McFlurry® & Desserts',
+    description:
+      'Smooth, creamy vanilla dairy soft-serve swirled into a crisp wafer cone.',
+    price: '~£1.29',
+    calories: 147,
+    availability: 'Permanent',
+    dietary: ['Vegetarian'],
+    mealOption: 'Classic Dairy Soft-Serve Dessert',
+    allergens: ['Milk', 'Wheat', 'Soya'],
+    nutrition: { energyKcal: 147, fatG: 3.7, saturatesG: 2.3, carbsG: 24, sugarsG: 18, proteinG: 3.9, saltG: 0.14 },
+    image: img('ice-cream-cone'),
     illustration: 'mcflurry',
   },
   {
@@ -901,6 +1023,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Apple Pie is Vegan · Sugar Donut is Vegetarian',
     allergens: ['Wheat'],
     nutrition: { energyKcal: 243, fatG: 11, saturatesG: 1.5, carbsG: 33, sugarsG: 13, proteinG: 2.5, saltG: 0.45 },
+    image: img('apple-pie-sugar-donut'),
     illustration: 'dessert-pie',
   },
 
@@ -921,7 +1044,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Served until 11:00am · Meal includes Hash Brown & Drink',
     allergens: ['Wheat', 'Egg', 'Milk'],
     nutrition: { energyKcal: 430, fatG: 23, saturatesG: 9.7, carbsG: 30, sugarsG: 3.1, proteinG: 26, saltG: 1.9 },
-    image: BREAKFAST_SOURCING_IMAGE,
+    image: img('sausage-egg-mcmuffin'),
     illustration: 'mcmuffin',
   },
   {
@@ -938,6 +1061,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Served until 11:00am',
     allergens: ['Wheat', 'Egg', 'Milk'],
     nutrition: { energyKcal: 565, fatG: 33, saturatesG: 13, carbsG: 30, sugarsG: 3.1, proteinG: 36, saltG: 2.6 },
+    image: img('double-sausage-egg-mcmuffin'),
     illustration: 'mcmuffin',
   },
   {
@@ -954,6 +1078,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Served until 11:00am',
     allergens: ['Wheat', 'Egg', 'Milk'],
     nutrition: { energyKcal: 292, fatG: 12, saturatesG: 5.5, carbsG: 29, sugarsG: 2.9, proteinG: 16, saltG: 1.2 },
+    image: img('egg-cheese-mcmuffin'),
     illustration: 'mcmuffin',
   },
   {
@@ -970,6 +1095,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Served until 11:00am',
     allergens: ['Wheat', 'Egg', 'Milk'],
     nutrition: { energyKcal: 604, fatG: 33, saturatesG: 12, carbsG: 48, sugarsG: 4.5, proteinG: 28, saltG: 2.7 },
+    image: img('breakfast-wrap'),
     illustration: 'wrap',
   },
   {
@@ -986,6 +1112,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Served until 11:00am',
     allergens: ['None'],
     nutrition: { energyKcal: 138, fatG: 8.4, saturatesG: 0.8, carbsG: 14, sugarsG: 0.2, proteinG: 1.4, saltG: 0.65 },
+    image: img('hash-brown'),
     illustration: 'hashbrown',
   },
 
@@ -1006,6 +1133,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Includes Main + Side + Drink + Book or Toy',
     allergens: ['Wheat', 'Celery'],
     nutrition: { energyKcal: 386, fatG: 15, saturatesG: 2.1, carbsG: 44, sugarsG: 12, proteinG: 17, saltG: 0.9 },
+    image: img('happy-meal'),
     illustration: 'happy-meal',
   },
   {
@@ -1022,6 +1150,7 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Includes Main + Side + Drink + Book or Toy',
     allergens: ['Wheat', 'Milk', 'Mustard'],
     nutrition: { energyKcal: 535, fatG: 24, saturatesG: 7.0, carbsG: 60, sugarsG: 8.5, proteinG: 18, saltG: 2.0 },
+    image: img('cheeseburger'),
     illustration: 'happy-meal',
   },
   {
@@ -1038,95 +1167,10 @@ export const MENU_ITEMS: MenuItem[] = [
     mealOption: 'Includes Main + Side + Drink + Book or Toy',
     allergens: ['None'],
     nutrition: { energyKcal: 379, fatG: 13, saturatesG: 1.1, carbsG: 56, sugarsG: 7.4, proteinG: 7.2, saltG: 1.3 },
+    image: img('veggie-dippers-4'),
     illustration: 'happy-meal',
   },
 ];
-
-
-/**
- * Verified product photography. Images are attached by product ID so a
- * burger, side or drink can never inherit an unrelated category photo.
- * Items without a verified matching photo keep their own illustration.
- */
-const VERIFIED_PRODUCT_IMAGES: Record<string, string> = {
-  'big-mac': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-big-mac-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'quarter-pounder-cheese': 'https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/newsroom/menu-items-2023/NR_202201_0007-005_QuarterPounderwithCheese_2000x2000.png',
-  'double-quarter-pounder-cheese': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202201_3426-005_DoubleQuarterPounderwithCheese_1564x1564-1%3Aproduct-header-mobile?dpr=off&hei=1313&wid=1313',
-  'double-cheeseburger': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-double-cheeseburger-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'triple-cheeseburger': 'https://static.independent.co.uk/s3fs-public/thumbnails/image/2020/02/27/09/mcdonalds-triple-cheeseburger-0.jpg?fit=crop&height=900&width=1200',
-  'cheeseburger': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-cheeseburger-april-promo%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
-  'hamburger': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202302_0001-999_Hamburger_Alt_1564x1564-1%3Anutrition-calculator-tile?resmode=sharp2',
-  'mccrispy': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mccrispy-4%3Anutrition-calculator-tile',
-  'mcspicy': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mcspicy-x-franks-redhot-may-new-promo%3Anutrition-calculator-tile',
-  'mayo-chicken': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mayo-chicken-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'filet-o-fish': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-filet-o-fish-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'sweet-chilli-chicken-one': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-The-Sweet-Chilli-Chicken-One-Grilled-March-Promo%3Aproduct-header-mobile',
-  'mcnuggets-6': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Chicken-McNuggets-6-pieces-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
-  'chicken-selects-3': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-3ChickenSelects-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'fries-medium': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202002_8932_MediumFries_1564x1564-1%3Anutrition-calculator-tile?fmt=png-alpha&resmode=sharp2',
-  'fries-large': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202002_8932_MediumFries_1564x1564-1%3Anutrition-calculator-tile?fmt=png-alpha&resmode=sharp2',
-  'fries-small': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202002_8932_MediumFries_1564x1564-1%3Anutrition-calculator-tile?fmt=png-alpha&resmode=sharp2',
-  'mozzarella-dippers': 'https://www.mcdonalds.com/content/dam/sites/uk/nfl/publications/mozzarella-dippers-with-salsa-dip-pbfull.jpg',
-  'coca-cola-classic': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Coca-Cola-Medium-feb-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'oreo-mcflurry': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-OreoMcFlurry-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'smarties-maltesers-mcflurry': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-smarties-mcflurry-may-promo%3Aproduct-header-mobile',
-  'sausage-egg-mcmuffin': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Sausage-Egg-McMuffin-2%3Anutrition-calculator-tile',
-  'happy-meal-cheeseburger': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-cheeseburger-april-promo%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
-  'mcchicken-sandwich': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mcchicken-sandwich-april-promo%3Anutrition-calculator-tile',
-  'mcplant': 'https://static.independent.co.uk/2021/10/13/15/Mcdonalds_plant52.jpg?crop=1200%3A800&height=800&width=1200',
-  'vegetable-deluxe': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-vegetable-deluxe-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'big-arch-limited': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-big-arch-June-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'mcnuggets-9': 'https://www.mcdonalds.com/content/dam/sites/de/nfl/newsroom/Presse-9_Chicken_McNuggets.jpg',
-  'mozzarella-dippers-sharebox': 'https://www.mcdonalds.com/content/dam/sites/uk/nfl/publications/mozzarella-dippers-with-salsa-dip-pbfull.jpg',
-  'sprite-zero': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-MediumSpriteZero-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'fanta-orange-zero': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-MediumFantaZero-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'oasis-summer-fruits': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Oasis-Zero-Medium-sept-promo%3Aproduct-header-mobile?dpr=off&hei=476&wid=829',
-  'milkshakes-classic': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Vanilla-Milkshake-Medium-feb-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'mccafe-flat-white': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Flat-White-jan-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'mccafe-hot-chocolate': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Hot-Chocolate-Regular-v2%3Aproduct-header-mobile',
-  'hash-brown': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202211_0035_HashBrowns_Upright_1564x1564%3Aproduct-header-mobile?dpr=off&hei=1313&wid=1313',
-  'bacon-double-cheeseburger': 'https://s7d1.scene7.com/is/image/mcdonalds/DC_202302_4247-999_BaconDoubleCheeseburger_1564x1564-1%3Aproduct-header-mobile?dpr=off&hei=1313&wid=1313',
-  'bbq-bacon-chicken-one': 'https://s7d1.scene7.com/is/image/mcdonalds/bbq-bacon-one-crispy%3A2-column-desktop?resmode=sharp2',
-  'spicy-veggie-one': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-SpicyVeggieWrap-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'caesar-bacon-chicken-one': 'https://s7d1.scene7.com/is/image/mcdonalds/caesar-bacon-wrap-pbfull%3A2-column-desktop?resmode=sharp2',
-  'snack-wrap': 'https://www.mcdonalds.com/content/dam/sites/se/nfl/publications/MLCA0007-Kyckling-SnackWrap.jpg',
-  'mccrispy-bbq-smokehouse': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-mccrispy-bbq-smokehouse-jan-promo%3Anutrition-calculator-tile',
-  'mcnuggets-20-sharebox': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-20-chicken-mcnuggets-sharebox-april-promo-1%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'chicken-sharebox': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-The-McDonalds-Chicken-Sharebox-Feb-Promo%3Anutrition-calculator-tile',
-  'veggie-dippers-4': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-LMB400-veggie-dippers-4-pieces-meal-600kcal-april-promo%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-  'buxton-mineral-water': 'https://www.buxtonwater.co.uk/sites/g/files/xknfdk681/files/styles/original/public/2022-01/Lead%20Still%20shot%20-%20Top%20of%20page.jpg.webp?itok=LfCdQVuh',
-  'mccafe-latte-cappuccino': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Cappuccino-Regular%3Aproduct-header-mobile?dpr=off&hei=476&wid=829',
-  'double-sausage-egg-mcmuffin': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Double-Sausage-Egg-McMuffin-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
-  'egg-cheese-mcmuffin': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Egg-Cheese-McMuffin-2%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
-  'breakfast-wrap': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Breakfast-Wrap-with-Ketchup-New-julypromo%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
-  'happy-meal-mcnuggets': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Chicken-McNuggets-4-pieces-2%3Anutrition-calculator-tile?resmode=sharp2',
-  'happy-meal-veggie-dippers': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Veggie-Dippers-2-carrot-bag-bottle-jan-promo%3Anutrition-calculator-tile',
-  'signature-dip-pots': 'https://s7d1.scene7.com/is/image/mcdonalds/category_Condiments_new%3Anutrition-calculator-tile?resmode=sharp2',
-  'seasonal-limited-mcflurry': 'https://hips.hearstapps.com/hmg-prod/images/be0ec047-f6a7-4452-b141-8b5a94560585.jpg?crop=0.670xw%3A1.00xh%3B0.104xw%2C0&resize=980%3A%2A',
-  'chicken-selects-5': 'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-5ChickenSelects-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-};
-
-
-const PRODUCT_IMAGE_PAIRS: Record<string, [string, string]> = {
-  'carrot-sticks-side-salad': [
-    'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-CarrotSticks-832%3Anutrition-calculator-tile?dpr=off&hei=822&wid=822',
-    'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-side-salad-jan-promo%3Anutrition-calculator-tile',
-  ],
-  'apple-pie-sugar-donut': [
-    'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-ApplePie%3Aproduct-header-mobile?dpr=off&hei=478&wid=829',
-    'https://s7d1.scene7.com/is/image/mcdonalds/mcdonalds-Sugar-Donut-Newjune-promo%3Anutrition-calculator-tile',
-  ],
-};
-
-for (const item of MENU_ITEMS) {
-  // Clear old broad-category assignments before applying exact product matches.
-  delete item.image;
-  delete item.imagePair;
-  const verifiedImage = VERIFIED_PRODUCT_IMAGES[item.id];
-  if (verifiedImage) item.image = verifiedImage;
-  const pair = PRODUCT_IMAGE_PAIRS[item.id];
-  if (pair) item.imagePair = pair;
-}
 
 export const WRAP_OF_THE_DAY_SCHEDULE = [
   { day: 'Monday', wrap: 'The Sweet Chilli Chicken One', note: 'Crispy or Grilled' },

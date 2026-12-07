@@ -2,17 +2,22 @@ import React from 'react';
 
 interface BrandMarkProps {
   variant?: 'light' | 'dark';
+  compact?: boolean;
   className?: string;
 }
 
-export const BrandMark: React.FC<BrandMarkProps> = ({ variant = 'light', className = '' }) => {
+export const BrandMark: React.FC<BrandMarkProps> = ({
+  variant = 'light',
+  compact = false,
+  className = '',
+}) => {
   const textColor = variant === 'dark' ? 'text-white' : 'text-[#27251F]';
 
   return (
     <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
       <svg
-        width="32"
-        height="26"
+        width={compact ? '36' : '40'}
+        height={compact ? '28' : '32'}
         viewBox="0 0 36 28"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -24,7 +29,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ variant = 'light', classNa
           fill="#FFC72C"
         />
       </svg>
-      <span className={`font-display text-lg font-black tracking-tight ${textColor}`}>
+      <span className={`font-display text-lg font-extrabold tracking-tight ${textColor}`}>
         McDonald&apos;s UK
       </span>
     </span>
