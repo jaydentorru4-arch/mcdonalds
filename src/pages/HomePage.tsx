@@ -66,16 +66,15 @@ const HERO_SLIDES = MENU_ITEMS
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectItem }) => {
   const [mealSize, setMealSize] = useState<'medium' | 'large'>('medium');
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
   const heroSlides = HERO_SLIDES;
 
   useEffect(() => {
-    if (heroPaused || heroSlides.length < 2) return;
+    if (heroSlides.length < 2) return;
     const timer = window.setInterval(() => {
       setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [heroPaused, heroSlides.length]);
+  }, [heroSlides.length]);
 
   const showPreviousHeroSlide = () => {
     setActiveHeroSlide((current) => (current - 1 + heroSlides.length) % heroSlides.length);
@@ -92,14 +91,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectItem }) 
       <section className="relative bg-[#27251F] overflow-hidden">
         <div
           className="relative min-h-[540px] lg:min-h-[620px] flex items-center"
-          onMouseEnter={() => setHeroPaused(true)}
-          onMouseLeave={() => setHeroPaused(false)}
-          onFocus={() => setHeroPaused(true)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-              setHeroPaused(false);
-            }
-          }}
         >
           <div
             className="absolute inset-0"
@@ -168,7 +159,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectItem }) 
 
           <div className="absolute bottom-5 right-4 sm:right-8 z-20 flex items-center gap-2">
             <span className="mr-1 text-xs font-semibold text-white drop-shadow" aria-live="polite">
-              {heroSlides[activeHeroSlide].label} · {activeHeroSlide + 1}/{heroSlides.length}
+              {heroSlides[activeHeroSlide]?.label ?? 'McDonald’s favourites'} · {activeHeroSlide + 1}/{heroSlides.length}
             </span>
             <button
               type="button"
